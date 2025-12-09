@@ -7,7 +7,7 @@ import ChatPanel from '@/components/chat-panel';
 import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
 
-type ConversationStep = 'greeting' | 'name' | 'age' | 'phone' | 'zip' | 'income' | 'planType' | 'healthIssues' | 'done';
+type ConversationStep = 'greeting' | 'name' | 'age' | 'phone' | 'email' | 'zip' | 'income' | 'planType' | 'healthIssues' | 'done';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([
@@ -66,11 +66,18 @@ export default function Home() {
       }, 500);
     } else if (conversationStep === 'phone') {
       updatedUserData.phone = query;
-      nextStep = 'zip';
+      nextStep = 'email';
        setTimeout(() => {
-        addMessage('assistant', 'Perfect. What is your zip code?');
+        addMessage('assistant', 'And your email address?');
         setIsLoading(false);
       }, 500);
+    } else if (conversationStep === 'email') {
+        updatedUserData.email = query;
+        nextStep = 'zip';
+         setTimeout(() => {
+          addMessage('assistant', 'Perfect. What is your zip code?');
+          setIsLoading(false);
+        }, 500);
     } else if (conversationStep === 'zip') {
       updatedUserData.zip = query;
       nextStep = 'income';

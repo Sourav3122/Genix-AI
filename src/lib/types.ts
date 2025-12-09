@@ -32,6 +32,7 @@ export type UserData = {
   name: string;
   age: string;
   phone: string;
+  email: string;
   zip: string;
   income: string;
   planType: string;

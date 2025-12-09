@@ -24,6 +24,7 @@ const InsuranceQueryAnsweringInputSchema = z.object({
   name: z.string().optional().describe("The user's name"),
   age: z.string().optional().describe("The user's age"),
   phone: z.string().optional().describe("The user's phone number"),
+  email: z.string().optional().describe("The user's email address"),
   zip: z.string().optional().describe("The user's zip code"),
   income: z.string().optional().describe("The user's income, including currency if specified."),
   planType: z.string().optional().describe("The desired plan type (e.g., 'individual', 'family')"),
@@ -58,6 +59,7 @@ const prompt = ai.definePrompt({
   - Name: {{name}}
   - Age: {{age}}
   - Phone: {{phone}}
+  - Email: {{email}}
   - Zip: {{zip}}
   - Income: {{income}}
   - Plan Type: {{planType}}

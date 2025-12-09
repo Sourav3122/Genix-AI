@@ -12,6 +12,7 @@ export async function getAIResponse(query: string, userData: UserData, history: 
       name: userData.name,
       age: userData.age,
       phone: userData.phone,
+      email: userData.email,
       zip: userData.zip,
       income: userData.income,
       planType: userData.planType,
