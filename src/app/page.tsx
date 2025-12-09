@@ -57,14 +57,13 @@ export default function Home() {
     addMessage('user', query);
 
     if (quotesGenerated) {
-        // Handle response to "send email" question
-        if (query.toLowerCase().includes('yes')) {
-            addMessage('assistant', "Great! I've sent the quotes to your email. Is there anything else I can help you with?");
-        } else {
-            addMessage('assistant', "No problem. Is there anything else I can help you with?");
-        }
-        setQuotesGenerated(false); // End of this conversation path
-        return;
+      if (query.toLowerCase().includes('yes')) {
+        addMessage('assistant', "Great! I've sent the quotes to your email. The session has now ended. Please refresh to start a new conversation.");
+      } else {
+        addMessage('assistant', "No problem. The session has now ended. Please refresh to start a new conversation.");
+      }
+      setQuotesGenerated(false);
+      return;
     }
 
     const updatedUserData = { ...userData, [questions[currentQuestionIndex].key]: query };
