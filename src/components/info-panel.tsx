@@ -24,7 +24,7 @@ export default function InfoPanel() {
             </p>
             <Badge variant="outline" className="bg-background text-muted-foreground border-transparent">Available</Badge>
           </div>
-          <p className="text-sm text-foreground/80 max-w-xs px-4">
+          <p className="text-sm text-foreground max-w-xs px-4">
             I am here to assist you with your healthcare insurance needs. Feel free to ask me anything about plans, coverage, or finding the right provider.
           </p>
 
