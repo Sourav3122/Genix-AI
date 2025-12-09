@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { getAIResponse } from '@/app/actions';
 import type { Message, Quote, UserData } from '@/lib/types';
 import ChatPanel from '@/components/chat-panel';
@@ -96,6 +97,15 @@ export default function Home() {
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
   const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
+  const [isEnteringVoiceMode, setIsEnteringVoiceMode] = useState(false);
+
+  useEffect(() => {
+    if (isCallActive) {
+      setIsEnteringVoiceMode(true);
+    } else {
+      setIsEnteringVoiceMode(false);
+    }
+  }, [isCallActive]);
 
   const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
     const newMessage: Message = {
@@ -171,15 +181,19 @@ export default function Home() {
   const handleVoiceModeToggle = () => {
     if (isCallActive) {
       stop();
+      setIsEnteringVoiceMode(false);
     } else {
       start();
+      setIsEnteringVoiceMode(true);
     }
   }
+
+  const showVoiceMode = isEnteringVoiceMode || isCallActive;
 
   return (
     <div className="flex h-screen w-full flex-col bg-background p-4 gap-4 items-center justify-center">
       <main className="flex w-full max-w-[52.92rem] h-[83.5vh] overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
-        {isCallActive ? (
+        {showVoiceMode ? (
           <div
             className="flex flex-1 flex-col items-center justify-center"
             style={{ backgroundColor: 'hsl(45 29% 92%)' }}
@@ -199,7 +213,7 @@ export default function Home() {
               isLoading={isLoading}
               onSendMessage={handleSendMessage}
               onVoiceModeClick={handleVoiceModeToggle}
-              isVoiceMode={isCallActive}
+              isVoiceMode={showVoiceMode}
             />
             <InfoPanel />
           </div>
