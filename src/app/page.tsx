@@ -1,53 +1,23 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
-import { getAIResponse, getInitialExplanation } from '@/app/actions';
+import { useState, useRef } from 'react';
+import { getAIResponse } from '@/app/actions';
 import type { Message } from '@/lib/types';
 import ChatPanel from '@/components/chat-panel';
 import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
 
 export default function Home() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 'init',
+      role: 'assistant',
+      content: "Hello! I'm Genix, your AI insurance assistant.",
+      timestamp: new Date(),
+    },
+  ]);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
-  const hasFetchedInitial = useRef(false);
-
-  useEffect(() => {
-    if (!hasFetchedInitial.current) {
-      hasFetchedInitial.current = true;
-      const fetchInitial = async () => {
-        setIsLoading(true);
-        const result = await getInitialExplanation();
-        if (result.error) {
-          toast({
-            variant: "destructive",
-            title: "Error",
-            description: result.error,
-          });
-          setMessages([
-            {
-              id: 'init-error',
-              role: 'assistant',
-              content: "Hello! I'm Genix, your AI insurance assistant.",
-              timestamp: new Date(),
-            },
-          ]);
-        } else {
-          setMessages([
-            {
-              id: 'init',
-              role: 'assistant',
-              content: "Hello! I'm Genix, your AI insurance assistant.",
-              timestamp: new Date(),
-            },
-          ]);
-        }
-        setIsLoading(false);
-      };
-      fetchInitial();
-    }
-  }, [toast]);
 
   const handleSendMessage = async (query: string) => {
     if (!query.trim()) return;
