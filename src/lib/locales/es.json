@@ -1,0 +1,59 @@
+{
+  "you": "TÚ",
+  "thinking": "Genix está pensando...",
+  "textareaPlaceholder": "Cuéntame tus necesidades de seguro...",
+  "useMicrophone": "Usar micrófono",
+  "sendMessage": "Enviar mensaje",
+  "disconnect": "Desconectar",
+  "initialMessage": {
+    "greeting": "¡Hola! Soy Genix, tu asistente de seguros de salud."
+  },
+  "questions": {
+    "name": "Para comenzar, ¿podrías proporcionar tu nombre?",
+    "age": "¡Genial! ¿Cuál es tu edad?",
+    "phone": "Gracias. ¿Podrías ingresar tu número de teléfono?",
+    "email": "¿Y tu dirección de correo electrónico?",
+    "zip": "¿Cuál es tu código postal?",
+    "income": "¡Gracias! ¿Cuál es tu ingreso anual aproximado?",
+    "planType": "¿Te gustaría un plan individual o un plan familiar?",
+    "healthIssues": "Finalmente, ¿tienes algún problema de salud preexistente? Si es así, por favor especifica. Si no, solo di no."
+  },
+  "planTypes": {
+    "individual": "individual",
+    "family": "familiar"
+  },
+  "validation": {
+    "profanity": "Por favor, abstente de usar lenguaje inapropiado.",
+    "name": "Por favor, ingresa un nombre válido usando solo letras, espacios, guiones y apóstrofes.",
+    "age": {
+      "number": "Por favor, ingresa una edad válida usando solo números.",
+      "range": "Por favor, ingresa una edad válida entre 18 y 75."
+    },
+    "phone": "Por favor, ingresa tu número de teléfono de 10 dígitos.",
+    "email": "Por favor, ingresa una dirección de correo electrónico válida (por ejemplo, ejemplo@dominio.com).",
+    "zip": "Por favor, ingresa un código postal válido (hasta 8 dígitos).",
+    "income": "Por favor, ingresa un ingreso válido como un número positivo.",
+    "planType": "Por favor, especifica \"{{individual}}\" o \"{{family}}\"."
+  },
+  "error": {
+    "title": "Error",
+    "generic": "Lo siento, no pude procesar tu solicitud en este momento. Por favor, inténtalo de nuevo más tarde."
+  },
+ "sendQuotesPrompt": "¿Te gustaría que envíe estas cotizaciones a tu correo electrónico en {{email}}?",
+  "sessionEnd": {
+    "confirm": "¡Genial! He enviado las cotizaciones a tu correo electrónico. La sesión ha finalizado.",
+    "deny": "No hay problema. La sesión ha finalizado."
+  },
+  "infoPanel": {
+    "title": "Tu Asistente de IA para el Cuidado de la Salud",
+    "status": "Disponible",
+    "description": "Estoy aquí para ayudarte con tus necesidades de seguro de salud. No dudes en preguntarme cualquier cosa sobre planes, cobertura o cómo encontrar el proveedor adecuado.",
+    "chat": "Chat en línea"
+  },
+  "quote": {
+    "premium": "Prima",
+    "deductible": "Deducible",
+    "copay": "Copago",
+    "selectPlan": "Seleccionar Plan"
+  }
+}

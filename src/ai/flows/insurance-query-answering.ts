@@ -26,6 +26,7 @@ const InsuranceQueryAnsweringInputSchema = z.object({
     planType: z.string(),
     healthIssues: z.string(),
   }),
+  language: z.string().describe('The language to respond in, e.g., "English", "Spanish".'),
 });
 export type InsuranceQueryAnsweringInput = z.infer<typeof InsuranceQueryAnsweringInputSchema>;
 
@@ -61,11 +62,13 @@ const prompt = ai.definePrompt({
   - Desired Plan: {{userData.planType}}
   - Health Issues: {{userData.healthIssues}}
 
+  The user wants to communicate in {{language}}. Make sure your response is in {{language}}.
+
   1.  Call the 'getInsuranceQuotes' tool.
       - Extract the user's age and income as numbers.
       - Detect the currency from the user's income (e.g., 'USD', 'EUR', 'INR'). Default to 'USD' if not specified.
       - Pass the age, income (as a number), and currency to the tool.
-  2.  After calling the tool and receiving the quotes, present them to the user. Provide a short, friendly acknowledgement, thanking the user by name. For example: "Thank you, {{userData.name}}! Based on the information you provided, here are a few health insurance options for you:".
+  2.  After calling the tool and receiving the quotes, present them to the user. Provide a short, friendly acknowledgement in {{language}}, thanking the user by name. For example: "Thank you, {{userData.name}}! Based on the information you provided, here are a few health insurance options for you:".
   3.  Do not summarize the quotes in your main answer text; the quotes will be displayed in a structured format separately.
   `,
 });
@@ -76,8 +79,8 @@ const insuranceQueryAnsweringFlow = ai.defineFlow(
     inputSchema: InsuranceQueryAnsweringInputSchema,
     outputSchema: InsuranceQueryAnsweringOutputSchema,
   },
-  async ({ userData }) => {
-    const {output} = await prompt({ userData });
+  async ({ userData, language }) => {
+    const {output} = await prompt({ userData, language });
     return output!;
   }
 );

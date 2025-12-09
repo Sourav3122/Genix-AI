@@ -1,0 +1,59 @@
+{
+  "you": "YOU",
+  "thinking": "Genix is thinking...",
+  "textareaPlaceholder": "Tell me about your insurance needs...",
+  "useMicrophone": "Use microphone",
+  "sendMessage": "Send message",
+  "disconnect": "Disconnect",
+  "initialMessage": {
+    "greeting": "Hello! I'm Genix, your health insurance assistant."
+  },
+  "questions": {
+    "name": "To get started, could you please provide your name?",
+    "age": "Great! What is your age?",
+    "phone": "Thanks. Please enter your phone number?",
+    "email": "And your email address?",
+    "zip": "What is your zip code?",
+    "income": "Thank you! What is your approximate annual income?",
+    "planType": "Would you like an individual plan or a family plan?",
+    "healthIssues": "Finally, do you have any pre-existing health issues? If so, please specify. If not, just say no."
+  },
+  "planTypes": {
+    "individual": "individual",
+    "family": "family"
+  },
+  "validation": {
+    "profanity": "Please refrain from using inappropriate language.",
+    "name": "Please enter a valid name using only letters, spaces, hyphens, and apostrophes.",
+    "age": {
+      "number": "Please enter a valid age using only numbers.",
+      "range": "Please enter a valid age between 18 and 75."
+    },
+    "phone": "Please enter your 10-digit phone number.",
+    "email": "Please enter a valid email address (e.g., example@domain.com).",
+    "zip": "Please enter a valid zip code (up to 8 digits).",
+    "income": "Please enter a valid income as a positive number.",
+    "planType": "Please specify either \"{{individual}}\" or \"{{family}}\"."
+  },
+  "error": {
+    "title": "Error",
+    "generic": "Sorry, I couldn't process your request right now. Please try again later."
+  },
+  "sendQuotesPrompt": "Would you like me to send these quotes to your email at {{email}}?",
+  "sessionEnd": {
+    "confirm": "Great! I've sent the quotes to your email. The session has now ended.",
+    "deny": "No problem. The session has now ended."
+  },
+  "infoPanel": {
+    "title": "Your Healthcare AI Assistant",
+    "status": "Available",
+    "description": "I am here to assist you with your healthcare insurance needs. Feel free to ask me anything about plans, coverage, or finding the right provider.",
+    "chat": "Online Chat"
+  },
+  "quote": {
+    "premium": "Premium",
+    "deductible": "Deductible",
+    "copay": "Co-pay",
+    "selectPlan": "Select Plan"
+  }
+}

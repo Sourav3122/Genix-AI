@@ -3,9 +3,11 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from './ui/scroll-area';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Mail, Phone, MessageSquare } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 export default function InfoPanel() {
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
+  const { t } = useLanguage();
 
   return (
     <aside className="hidden lg:flex lg:w-1/3 bg-muted flex-col rounded-tl-2xl rounded-bl-2xl">
@@ -20,12 +22,12 @@ export default function InfoPanel() {
               Genix
             </h2>
             <p className="text-sm text-foreground/70">
-              Your Healthcare AI Assistant
+              {t('infoPanel.title')}
             </p>
-            <Badge variant="outline" className="bg-background text-foreground border-transparent">Available</Badge>
+            <Badge variant="outline" className="bg-background text-foreground border-transparent">{t('infoPanel.status')}</Badge>
           </div>
           <p className="text-sm text-foreground/90 max-w-xs px-4">
-            I am here to assist you with your healthcare insurance needs. Feel free to ask me anything about plans, coverage, or finding the right provider.
+            {t('infoPanel.description')}
           </p>
 
           <div className="w-full space-y-3 pt-4 text-left px-4">
@@ -39,7 +41,7 @@ export default function InfoPanel() {
             </div>
             <div className="flex items-center gap-3 text-sm text-foreground/90">
               <MessageSquare className="h-4 w-4 text-foreground/90" />
-              <span>Online Chat</span>
+              <span>{t('infoPanel.chat')}</span>
             </div>
           </div>
         </div>

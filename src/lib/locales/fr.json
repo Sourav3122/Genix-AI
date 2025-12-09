@@ -1,0 +1,59 @@
+{
+  "you": "VOUS",
+  "thinking": "Genix réfléchit...",
+  "textareaPlaceholder": "Parlez-moi de vos besoins en matière d'assurance...",
+  "useMicrophone": "Utiliser le microphone",
+  "sendMessage": "Envoyer le message",
+  "disconnect": "Déconnecter",
+  "initialMessage": {
+    "greeting": "Bonjour! Je suis Genix, votre assistant en assurance santé."
+  },
+  "questions": {
+    "name": "Pour commencer, pourriez-vous me donner votre nom?",
+    "age": "Super! Quel est votre âge?",
+    "phone": "Merci. Veuillez entrer votre numéro de téléphone?",
+    "email": "Et votre adresse e-mail?",
+    "zip": "Quel est votre code postal?",
+    "income": "Merci! Quel est votre revenu annuel approximatif?",
+    "planType": "Souhaitez-vous un plan individuel ou un plan familial?",
+    "healthIssues": "Enfin, avez-vous des problèmes de santé préexistants? Si oui, veuillez préciser. Sinon, dites simplement non."
+  },
+  "planTypes": {
+    "individual": "individuel",
+    "family": "familial"
+  },
+  "validation": {
+    "profanity": "Veuillez vous abstenir d'utiliser un langage inapproprié.",
+    "name": "Veuillez entrer un nom valide en utilisant uniquement des lettres, des espaces, des traits d'union et des apostrophes.",
+    "age": {
+      "number": "Veuillez entrer un âge valide en utilisant uniquement des chiffres.",
+      "range": "Veuillez entrer un âge valide entre 18 et 75 ans."
+    },
+    "phone": "Veuillez entrer votre numéro de téléphone à 10 chiffres.",
+    "email": "Veuillez entrer une adresse e-mail valide (par exemple, exemple@domaine.com).",
+    "zip": "Veuillez entrer un code postal valide (jusqu'à 8 chiffres).",
+    "income": "Veuillez entrer un revenu valide sous forme de nombre positif.",
+    "planType": "Veuillez préciser soit \"{{individual}}\" soit \"{{family}}\"."
+  },
+  "error": {
+    "title": "Erreur",
+    "generic": "Désolé, je n'ai pas pu traiter votre demande pour le moment. Veuillez réessayer plus tard."
+  },
+  "sendQuotesPrompt": "Souhaitez-vous que j'envoie ces devis à votre adresse e-mail à {{email}}?",
+  "sessionEnd": {
+    "confirm": "Super! J'ai envoyé les devis à votre adresse e-mail. La session est maintenant terminée.",
+    "deny": "Pas de problème. La session est maintenant terminée."
+  },
+  "infoPanel": {
+    "title": "Votre assistant IA pour les soins de santé",
+    "status": "Disponible",
+    "description": "Je suis là pour vous aider avec vos besoins en assurance santé. N'hésitez pas à me poser des questions sur les régimes, la couverture ou la recherche du bon fournisseur.",
+    "chat": "Chat en ligne"
+  },
+  "quote": {
+    "premium": "Prime",
+    "deductible": "Franchise",
+    "copay": "Ticket modérateur",
+    "selectPlan": "Sélectionner le plan"
+  }
+}

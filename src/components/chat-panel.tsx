@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -11,6 +10,13 @@ import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import InsuranceQuote from './insurance-quote';
+import { useLanguage } from '@/context/language-context';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface ChatPanelProps {
   messages: Message[];
@@ -25,7 +31,15 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
+  const { t, setLanguage } = useLanguage();
 
+  const languages = [
+    { code: 'en', name: 'English' },
+    { code: 'es', name: 'Español' },
+    { code: 'ht', name: 'Kreyòl Ayisyen' },
+    { code: 'fr', name: 'Français' },
+    { code: 'hi', name: 'हिन्दी' },
+  ];
 
   useEffect(() => {
     const viewport = scrollAreaRef.current?.querySelector('div[data-radix-scroll-area-viewport]');
@@ -74,9 +88,20 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
               </div>
             </div>
           </div>
-          <Button variant="ghost" size="icon">
-            <Globe className="h-5 w-5 text-muted-foreground" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Globe className="h-5 w-5 text-muted-foreground" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {languages.map((lang) => (
+                <DropdownMenuItem key={lang.code} onSelect={() => setLanguage(lang.code)}>
+                  {lang.name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </header>
       <ScrollArea className="flex-1" ref={scrollAreaRef}>
@@ -115,7 +140,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
               {message.role === 'user' && (
                  <Avatar className="h-8 w-8 shrink-0 border">
                     {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
-                    <AvatarFallback>YOU</AvatarFallback>
+                    <AvatarFallback>{t('you')}</AvatarFallback>
                  </Avatar>
               )}
             </div>
@@ -128,7 +153,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
               </Avatar>
               <div className="flex items-center space-x-2 rounded-xl bg-card p-3 shadow-sm">
                 <LoaderCircle className="h-5 w-5 animate-spin text-primary" />
-                <span className="text-sm text-muted-foreground">Genix is thinking...</span>
+                <span className="text-sm text-muted-foreground">{t('thinking')}</span>
               </div>
             </div>
           )}
@@ -138,7 +163,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
         <div className="relative">
           <Textarea
             ref={inputRef}
-            placeholder="Tell me about your insurance needs..."
+            placeholder={t('textareaPlaceholder')}
             className="min-h-[48px] resize-none rounded-2xl pr-24 bg-input placeholder:text-muted-foreground/80"
             onKeyDown={handleKeyDown}
             disabled={isLoading || isVoiceMode}
@@ -149,7 +174,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
               size="icon"
               variant={isVoiceMode ? 'destructive' : 'ghost'}
               disabled={isLoading}
-              aria-label="Use microphone"
+              aria-label={t('useMicrophone')}
               onClick={onVoiceModeClick}
             >
               {isVoiceMode ? <MicOff className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
@@ -160,7 +185,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
               className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={handleSend}
               disabled={isLoading || isVoiceMode}
-              aria-label="Send message"
+              aria-label={t('sendMessage')}
             >
               <SendHorizonal className="h-5 w-5" />
             </Button>

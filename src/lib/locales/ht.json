@@ -1,0 +1,59 @@
+{
+  "you": "OU",
+  "thinking": "Genix ap panse...",
+  "textareaPlaceholder": "Pale m de bezwen asirans ou...",
+  "useMicrophone": "Sèvi ak mikwofòn",
+  "sendMessage": "Voye mesaj",
+  "disconnect": "Dekonekte",
+  "initialMessage": {
+    "greeting": "Bonjou! Mwen se Genix, asistan asirans sante ou."
+  },
+  "questions": {
+    "name": "Pou kòmanse, èske ou ka ban m non w souple?",
+    "age": "Byen! Ki laj ou?",
+    "phone": "Mèsi. Tanpri antre nimewo telefòn ou?",
+    "email": "Ak adrès imel ou?",
+    "zip": "Ki kòd postal ou?",
+    "income": "Mèsi! Ki revni ou fè chak ane apeprè?",
+    "planType": "Èske ou ta renmen yon plan endividyèl oswa yon plan fanmi?",
+    "healthIssues": "Anfen, èske ou gen nenpòt pwoblèm sante ki te egziste deja? Si wi, tanpri presize. Si non, jis di non."
+  },
+  "planTypes": {
+    "individual": "endividyèl",
+    "family": "fanmi"
+  },
+  "validation": {
+    "profanity": "Tanpri, evite itilize langaj ki pa apwopriye.",
+    "name": "Tanpri antre yon non valab avèk sèlman lèt, espas, tirè, ak apostwòf.",
+    "age": {
+      "number": "Tanpri antre yon laj valab avèk sèlman chif.",
+      "range": "Tanpri antre yon laj valab ant 18 ak 75 an."
+    },
+    "phone": "Tanpri antre nimewo telefòn 10 chif ou an.",
+    "email": "Tanpri antre yon adrès imel valab (pa egzanp, example@domain.com).",
+    "zip": "Tanpri antre yon kòd postal valab (jiska 8 chif).",
+    "income": "Tanpri antre yon revni valab kòm yon nonm pozitif.",
+    "planType": "Tanpri presize swa \"{{individual}}\" oswa \"{{family}}\"."
+  },
+  "error": {
+    "title": "Erè",
+    "generic": "Padon, mwen pa t 'kapab trete demann ou an kounye a. Tanpri eseye ankò pita."
+  },
+  "sendQuotesPrompt": "Èske ou ta renmen mwen voye quotes sa yo nan imèl ou nan {{email}}?",
+  "sessionEnd": {
+    "confirm": "Super! Mwen te voye quotes yo nan imèl ou. Sesyon an kounye a fini.",
+    "deny": "Pa gen pwoblèm. Sesyon an kounye a fini."
+  },
+  "infoPanel": {
+    "title": "Asistan IA Swen Sante Ou",
+    "status": "Disponib",
+    "description": "Mwen la pou ede w ak bezwen asirans sante w. Ou lib pou mande m nenpòt bagay sou plan, kouvèti, oswa jwenn bon founisè a.",
+    "chat": "Chat anliy"
+  },
+  "quote": {
+    "premium": "Prim",
+    "deductible": "Dediktib",
+    "copay": "Kopeman",
+    "selectPlan": "Chwazi Plan"
+  }
+}

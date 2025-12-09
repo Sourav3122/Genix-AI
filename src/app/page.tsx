@@ -12,82 +12,89 @@ import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PhoneOff, Mic, MicOff } from 'lucide-react';
-
-const questions = [
-  { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
-  { key: 'age', question: 'Great! What is your age?', validation: 'age' },
-  { key: 'phone', question: 'Thanks. Please enter your phone number?', validation: 'phone' },
-  { key: 'email', question: 'And your email address?', validation: 'email' },
-  { key: 'zip', question: 'What is your zip code?', validation: 'zip' },
-  { key: 'income', question: 'Thank you! What is your approximate annual income?', validation: 'income' },
-  { key: 'planType', question: 'Would you like an individual plan or a family plan?', validation: 'planType' },
-  { key: 'healthIssues', question: 'Finally, do you have any pre-existing health issues? If so, please specify. If not, just say no.' },
-];
-
-// Basic profanity filter
-const profanity = ['darn', 'heck', 'crap']; // Add more words as needed
-
-const validateInput = (key: string, value: string): string | null => {
-  const containsProfanity = profanity.some(word => value.toLowerCase().includes(word));
-  if (containsProfanity) {
-    return 'Please refrain from using inappropriate language.';
-  }
-
-  switch (key) {
-    case 'name':
-      if (!/^[a-zA-Z\s'-]+$/.test(value)) {
-        return 'Please enter a valid name using only letters, spaces, hyphens, and apostrophes.';
-      }
-      break;
-    case 'age':
-      const ageNum = parseInt(value, 10);
-      if (isNaN(ageNum) || !/^\d+$/.test(value)) {
-        return 'Please enter a valid age using only numbers.';
-      }
-      if (ageNum < 18 || ageNum > 75) {
-        return 'Please enter a valid age between 18 and 75.';
-      }
-      break;
-    case 'phone':
-      if (!/^\d{10}$/.test(value)) {
-        return 'Please enter your 10-digit phone number.';
-      }
-      break;
-    case 'email':
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || !value.includes('.com')) {
-          return 'Please enter a valid email address (e.g., example@domain.com).';
-      }
-      break;
-    case 'zip':
-        if (!/^\d{1,8}$/.test(value)) {
-            return 'Please enter a valid zip code (up to 8 digits).';
-        }
-        break;
-    case 'income':
-      const income = parseFloat(value.replace(/[^0-9.-]+/g,""));
-      if (isNaN(income) || income <= 0) {
-        return 'Please enter a valid income as a positive number.';
-      }
-      break;
-    case 'planType':
-        const plan = value.toLowerCase();
-        if (plan !== 'individual' && plan !== 'family') {
-            return 'Please specify either "individual" or "family".';
-        }
-        break;
-    default:
-      break;
-  }
-  return null;
-};
+import { useLanguage } from '@/context/language-context';
 
 
 export default function Home() {
+  const { t, language } = useLanguage();
+
+  const questions = [
+    { key: 'name', validation: 'name' },
+    { key: 'age', validation: 'age' },
+    { key: 'phone', validation: 'phone' },
+    { key: 'email', validation: 'email' },
+    { key: 'zip', validation: 'zip' },
+    { key: 'income', validation: 'income' },
+    { key: 'planType', validation: 'planType' },
+    { key: 'healthIssues' },
+  ];
+
+  const getQuestion = (key: string) => t(`questions.${key}` as any);
+
+  // Basic profanity filter
+  const profanity = ['darn', 'heck', 'crap'];
+
+  const validateInput = (key: string, value: string): string | null => {
+    const containsProfanity = profanity.some(word => value.toLowerCase().includes(word));
+    if (containsProfanity) {
+      return t('validation.profanity');
+    }
+
+    switch (key) {
+      case 'name':
+        if (!/^[a-zA-Z\s'-]+$/.test(value)) {
+          return t('validation.name');
+        }
+        break;
+      case 'age':
+        const ageNum = parseInt(value, 10);
+        if (isNaN(ageNum) || !/^\d+$/.test(value)) {
+          return t('validation.age.number');
+        }
+        if (ageNum < 18 || ageNum > 75) {
+          return t('validation.age.range');
+        }
+        break;
+      case 'phone':
+        if (!/^\d{10}$/.test(value)) {
+          return t('validation.phone');
+        }
+        break;
+      case 'email':
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || !value.includes('.com')) {
+            return t('validation.email');
+        }
+        break;
+      case 'zip':
+          if (!/^\d{1,8}$/.test(value)) {
+              return t('validation.zip');
+          }
+          break;
+      case 'income':
+        const income = parseFloat(value.replace(/[^0-9.-]+/g,""));
+        if (isNaN(income) || income <= 0) {
+          return t('validation.income');
+        }
+        break;
+      case 'planType':
+          const plan = value.toLowerCase();
+          const individual = t('planTypes.individual').toLowerCase();
+          const family = t('planTypes.family').toLowerCase();
+          if (plan !== individual && plan !== family) {
+              return t('validation.planType', { individual, family });
+          }
+          break;
+      default:
+        break;
+    }
+    return null;
+  };
+
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
       role: 'assistant',
-      content: "Hello! I'm Genix, your health insurance assistant.\nTo get started, could you please provide your name?",
+      content: `${t('initialMessage.greeting')}\n${getQuestion('name')}`,
       timestamp: new Date(),
     }
   ]);
@@ -99,6 +106,17 @@ export default function Home() {
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
   const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
   const [isEnteringVoiceMode, setIsEnteringVoiceMode] = useState(false);
+
+  useEffect(() => {
+    setMessages([{
+        id: 'init',
+        role: 'assistant',
+        content: `${t('initialMessage.greeting')}\n${getQuestion(questions[currentQuestionIndex].key)}`,
+        timestamp: new Date(),
+    }]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language, t]);
+
 
   useEffect(() => {
     if (isCallActive) {
@@ -127,12 +145,12 @@ export default function Home() {
 
     if (quotesGenerated) {
       if (query.toLowerCase().includes('yes')) {
-        addMessage('assistant', "Great! I've sent the quotes to your email. The session has now ended.");
+        addMessage('assistant', t('sessionEnd.confirm'));
         setTimeout(() => {
           window.location.reload();
         }, 3000);
       } else {
-        addMessage('assistant', "No problem. The session has now ended.");
+        addMessage('assistant', t('sessionEnd.deny'));
          setTimeout(() => {
           window.location.reload();
         }, 3000);
@@ -158,22 +176,22 @@ export default function Home() {
 
     if (nextQuestionIndex < questions.length) {
       setCurrentQuestionIndex(nextQuestionIndex);
-      addMessage('assistant', questions[nextQuestionIndex].question);
+      addMessage('assistant', getQuestion(questions[nextQuestionIndex].key));
     } else {
       setIsLoading(true);
-      const result = await getAIResponse(updatedUserData as UserData);
+      const result = await getAIResponse(updatedUserData as UserData, language);
       setIsLoading(false);
 
       if (result.error) {
           toast({
           variant: "destructive",
-          title: "Error",
+          title: t('error.title'),
           description: result.error,
           });
-          addMessage('assistant', "Sorry, I couldn't process your request right now. Please try again later.");
+          addMessage('assistant', t('error.generic'));
       } else {
           addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
-          addMessage('assistant', `Would you like me to send these quotes to your email at ${updatedUserData.email}?`);
+          addMessage('assistant', t('sendQuotesPrompt', { email: updatedUserData.email }));
           setQuotesGenerated(true);
       }
     }
@@ -208,9 +226,9 @@ export default function Home() {
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
               <div className="flex items-center gap-4">
-                  <Button onClick={stop} variant="destructive" className="scale-110 rounded-lg">
+                  <Button onClick={stop} variant="destructive" className="rounded-lg">
                       <PhoneOff className="h-5 w-5 mr-2" />
-                      Disconnect
+                      {t('disconnect')}
                   </Button>
               </div>
             </div>
