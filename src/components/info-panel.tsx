@@ -22,23 +22,23 @@ export default function InfoPanel() {
             <p className="text-sm text-muted-foreground">
               Your Healthcare AI Assistant
             </p>
-            <Badge variant="outline" className="bg-background text-muted-foreground border-transparent">Available</Badge>
+            <Badge variant="outline" className="bg-background text-foreground border-transparent">Available</Badge>
           </div>
           <p className="text-sm text-foreground max-w-xs px-4">
             I am here to assist you with your healthcare insurance needs. Feel free to ask me anything about plans, coverage, or finding the right provider.
           </p>
 
           <div className="w-full space-y-3 pt-4 text-left px-4">
-            <div className="flex items-center gap-3 text-sm text-foreground/80">
-              <Mail className="h-4 w-4 text-muted-foreground" />
+            <div className="flex items-center gap-3 text-sm text-foreground">
+              <Mail className="h-4 w-4 text-foreground" />
               <span>genix@aigenixsolutions.com</span>
             </div>
-            <div className="flex items-center gap-3 text-sm text-foreground/80">
-              <Phone className="h-4 w-4 text-muted-foreground" />
+            <div className="flex items-center gap-3 text-sm text-foreground">
+              <Phone className="h-4 w-4 text-foreground" />
               <span>(555) 123-4567</span>
             </div>
-            <div className="flex items-center gap-3 text-sm text-foreground/80">
-              <MessageSquare className="h-4 w-4 text-muted-foreground" />
+            <div className="flex items-center gap-3 text-sm text-foreground">
+              <MessageSquare className="h-4 w-4 text-foreground" />
               <span>Online Chat</span>
             </div>
           </div>
