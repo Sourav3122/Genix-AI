@@ -8,7 +8,7 @@ export default function InfoPanel() {
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
 
   return (
-    <aside className="hidden lg:block lg:w-1/3 bg-[#e0e1f0]">
+    <aside className="hidden lg:block lg:w-1/3 bg-[#F0F0F7]">
       <ScrollArea className="h-full">
         <div className="flex flex-col items-center space-y-6 p-10 text-center">
           <Avatar className="h-32 w-32 border-4 border-white shadow-lg">
