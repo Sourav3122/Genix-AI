@@ -5,7 +5,7 @@ import type { Message } from '@/lib/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { SendHorizonal, LoaderCircle, AudioLines, Globe } from 'lucide-react';
+import { SendHorizonal, LoaderCircle, AudioLines, Globe, MicOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -16,9 +16,10 @@ interface ChatPanelProps {
   isLoading: boolean;
   onSendMessage: (query: string) => void;
   onVoiceModeClick: () => void;
+  isVoiceMode: boolean;
 }
 
-export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceModeClick }: ChatPanelProps) {
+export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceModeClick, isVoiceMode }: ChatPanelProps) {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
@@ -139,25 +140,25 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
             placeholder="Tell me about your insurance needs..."
             className="min-h-[48px] resize-none rounded-2xl pr-24 bg-input placeholder:text-muted-foreground/80"
             onKeyDown={handleKeyDown}
-            disabled={isLoading}
+            disabled={isLoading || isVoiceMode}
           />
           <div className="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
             <Button
               type="button"
               size="icon"
-              variant="ghost"
+              variant={isVoiceMode ? 'destructive' : 'ghost'}
               disabled={isLoading}
               aria-label="Use microphone"
               onClick={onVoiceModeClick}
             >
-              <AudioLines className="h-5 w-5" />
+              {isVoiceMode ? <MicOff className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
             </Button>
             <Button
               type="submit"
               size="icon"
               className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={handleSend}
-              disabled={isLoading}
+              disabled={isLoading || isVoiceMode}
               aria-label="Send message"
             >
               <SendHorizonal className="h-5 w-5" />

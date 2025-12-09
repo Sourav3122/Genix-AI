@@ -8,6 +8,7 @@ import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useVapi } from '@/hooks/use-vapi';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -91,10 +92,9 @@ export default function Home() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userData, setUserData] = useState<Partial<UserData>>({});
   const [quotesGenerated, setQuotesGenerated] = useState(false);
-  const [isVoiceMode, setIsVoiceMode] = useState(false);
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
-
+  const { isCallActive, start, stop } = useVapi();
 
   const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
     const newMessage: Message = {
@@ -168,13 +168,17 @@ export default function Home() {
   };
 
   const handleVoiceModeToggle = () => {
-    setIsVoiceMode(prev => !prev);
+    if (isCallActive) {
+      stop();
+    } else {
+      start();
+    }
   }
 
   return (
     <div className="flex h-screen w-full flex-col bg-background p-4 gap-4 items-center justify-center">
       <main className="flex w-full max-w-[52.92rem] h-[83.5vh] overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
-        {isVoiceMode ? (
+        {isCallActive ? (
           <div
             className="flex flex-1 flex-col items-center justify-center"
             style={{ backgroundColor: 'hsl(45 29% 92%)' }}
@@ -191,6 +195,7 @@ export default function Home() {
               isLoading={isLoading}
               onSendMessage={handleSendMessage}
               onVoiceModeClick={handleVoiceModeToggle}
+              isVoiceMode={isCallActive}
             />
             <InfoPanel />
           </div>
