@@ -59,6 +59,9 @@ export default function Home() {
     if (quotesGenerated) {
       if (query.toLowerCase().includes('yes')) {
         addMessage('assistant', "Great! I've sent the quotes to your email. The session has now ended. Please refresh to start a new conversation.");
+        setTimeout(() => {
+          window.location.reload();
+        }, 3000);
       } else {
         addMessage('assistant', "No problem. The session has now ended. Please refresh to start a new conversation.");
       }
