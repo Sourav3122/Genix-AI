@@ -19,7 +19,7 @@ export default function InfoPanel() {
             <h2 className="text-2xl font-bold text-foreground">
               Genix
             </h2>
-            <p className="text-sm text-foreground [text-shadow:0_0_8px_hsl(var(--foreground)/0.6)]">
+            <p className="text-sm text-foreground">
               Your Healthcare AI Assistant
             </p>
             <Badge variant="outline" className="bg-background text-foreground border-transparent">Available</Badge>
