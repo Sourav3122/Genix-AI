@@ -12,7 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PhoneOff } from 'lucide-react';
+import { PhoneOff, Mic, MicOff } from 'lucide-react';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -208,9 +208,17 @@ export default function Home() {
                 {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
-              <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
-                  <PhoneOff className="h-7 w-7" />
-              </Button>
+              <div className="flex items-center gap-4">
+                  <Button onClick={toggleMute} variant={isMuted ? "outline" : "default"} size="icon" className={cn(
+                      "h-14 w-14 rounded-full transition-colors duration-300",
+                      !isMuted && "bg-green-500 hover:bg-green-600"
+                  )}>
+                      {isMuted ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7 text-white" />}
+                  </Button>
+                  <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
+                      <PhoneOff className="h-7 w-7" />
+                  </Button>
+              </div>
             </div>
           </div>
         ) : (
