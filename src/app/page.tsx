@@ -90,8 +90,8 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-screen w-full flex-col bg-background p-32 gap-4">
-      <main className="flex flex-1 overflow-hidden rounded-2xl border bg-card shadow-lg">
+    <div className="flex h-screen w-full flex-col bg-background p-4 gap-4 items-center justify-center">
+      <main className="flex flex-1 w-full max-w-6xl overflow-hidden rounded-2xl border bg-card shadow-lg">
         <div className="flex flex-1 flex-col lg:flex-row">
           <ChatPanel
             messages={messages}

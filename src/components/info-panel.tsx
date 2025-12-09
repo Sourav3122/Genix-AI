@@ -8,7 +8,7 @@ export default function InfoPanel() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
   return (
-    <aside className="hidden lg:block lg:w-1/3 bg-secondary/30">
+    <aside className="hidden lg:block lg:w-1/3 bg-secondary">
       <ScrollArea className="h-full">
         <div className="flex flex-col items-center space-y-6 p-10 text-center">
           <Avatar className="h-32 w-32 border-4 border-white shadow-lg">

@@ -82,7 +82,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
                   'max-w-md rounded-xl p-3 shadow-sm',
                   message.role === 'user'
                     ? 'bg-primary text-primary-foreground rounded-br-none'
-                    : 'bg-secondary text-secondary-foreground rounded-bl-none'
+                    : 'bg-card text-card-foreground rounded-bl-none'
                 )}
               >
                 <p className="whitespace-pre-wrap text-sm">{message.content}</p>
