@@ -23,13 +23,7 @@ export default function Home() {
     {
       id: 'init',
       role: 'assistant',
-      content: "Hello! I'm Genix, your health insurance assistant.",
-      timestamp: new Date(),
-    },
-    {
-      id: 'start',
-      role: 'assistant',
-      content: questions[0].question,
+      content: "Hello! I'm Genix, your health insurance assistant.\nTo get started, could you please provide your name?",
       timestamp: new Date(),
     }
   ]);
