@@ -1,22 +1,41 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { getAIResponse } from '@/app/actions';
-import type { Message, Quote } from '@/lib/types';
+import type { Message, Quote, UserData } from '@/lib/types';
 import ChatPanel from '@/components/chat-panel';
 import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
+
+const questions = [
+  { key: 'name', question: 'To get started, could you please provide your name?' },
+  { key: 'age', question: 'Great! What is your age?' },
+  { key: 'phone', question: 'Thanks. What is your 10-digit phone number?' },
+  { key: 'email', question: 'And your email address?' },
+  { key: 'zip', question: 'What is your zip code?' },
+  { key: 'income', question: 'Thank you! What is your approximate annual income?' },
+  { key: 'planType', question: 'Would you like an individual plan or a family plan?' },
+  { key: 'healthIssues', question: 'Finally, do you have any pre-existing health issues? If so, please specify. If not, just say no.' },
+];
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
       role: 'assistant',
-      content: "Hello! I'm Genix, your health insurance assistant - how can i help you?",
+      content: "Hello! I'm Genix, your health insurance assistant.",
       timestamp: new Date(),
     },
+    {
+      id: 'start',
+      role: 'assistant',
+      content: questions[0].question,
+      timestamp: new Date(),
+    }
   ]);
   const [isLoading, setIsLoading] = useState(false);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [userData, setUserData] = useState<Partial<UserData>>({});
   const { toast } = useToast();
 
   const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
@@ -34,29 +53,36 @@ export default function Home() {
   const handleSendMessage = async (query: string) => {
     if (!query.trim()) return;
 
-    const userMessage = addMessage('user', query);
-    setIsLoading(true);
-    
-    const currentMessages = [...messages, userMessage];
+    addMessage('user', query);
 
-    const result = await getAIResponse(query, currentMessages);
+    const updatedUserData = { ...userData, [questions[currentQuestionIndex].key]: query };
+    setUserData(updatedUserData);
 
-    if (result.error) {
-        toast({
-        variant: "destructive",
-        title: "Error",
-        description: result.error,
-        });
-        addMessage('assistant', "Sorry, I couldn't process your request right now. Please try again later.");
+    const nextQuestionIndex = currentQuestionIndex + 1;
+
+    if (nextQuestionIndex < questions.length) {
+      setCurrentQuestionIndex(nextQuestionIndex);
+      addMessage('assistant', questions[nextQuestionIndex].question);
     } else {
-        addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
+      setIsLoading(true);
+      const result = await getAIResponse(updatedUserData as UserData);
+      if (result.error) {
+          toast({
+          variant: "destructive",
+          title: "Error",
+          description: result.error,
+          });
+          addMessage('assistant', "Sorry, I couldn't process your request right now. Please try again later.");
+      } else {
+          addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
+      }
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (
     <div className="flex h-screen w-full flex-col bg-background p-4 gap-4 items-center justify-center">
-      <main className="flex w-full max-w-[52.92rem] h-[73.5vh] overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
+      <main className="flex w-full max-w-[52.92rem] h-[83.5vh] overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
         <div className="flex flex-1 flex-col lg:flex-row">
           <ChatPanel
             messages={messages}

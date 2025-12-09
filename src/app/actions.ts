@@ -1,15 +1,12 @@
 'use server';
 
 import { insuranceQueryAnswering } from '@/ai/flows/insurance-query-answering';
-import type { Message } from '@/lib/types';
+import type { UserData, Message } from '@/lib/types';
 
-export async function getAIResponse(query: string, history: Message[]) {
+export async function getAIResponse(userData: UserData) {
   try {
-    const simpleHistory = history.map(h => ({role: h.role, content: h.content}));
-
     const output = await insuranceQueryAnswering({
-      query,
-      history: simpleHistory,
+      userData,
     });
     return { answer: output.answer, quotes: output.quotes };
   } catch (error) {
