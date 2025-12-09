@@ -12,7 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PhoneOff } from 'lucide-react';
+import { PhoneOff, Mic } from 'lucide-react';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -209,6 +209,9 @@ export default function Home() {
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
               <div className="flex items-center gap-4">
+                  <Button variant="outline" size="icon" className="h-14 w-14 rounded-full bg-white">
+                      <Mic className="h-7 w-7" />
+                  </Button>
                   <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
                       <PhoneOff className="h-7 w-7" />
                   </Button>
