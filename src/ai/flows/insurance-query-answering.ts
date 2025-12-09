@@ -20,15 +20,7 @@ const MessageSchema = z.object({
 });
 
 const InsuranceQueryAnsweringInputSchema = z.object({
-  query: z.string().describe('The question about the insurance plan.'),
-  name: z.string().optional().describe("The user's name"),
-  age: z.string().optional().describe("The user's age"),
-  phone: z.string().optional().describe("The user's phone number"),
-  email: z.string().optional().describe("The user's email address"),
-  zip: z.string().optional().describe("The user's zip code"),
-  income: z.string().optional().describe("The user's income, including currency if specified."),
-  planType: z.string().optional().describe("The desired plan type (e.g., 'individual', 'family')"),
-  healthIssues: z.string().optional().describe("Any pre-existing health issues."),
+  query: z.string().describe('The user\'s latest message.'),
   history: z.array(MessageSchema).optional().describe('The conversation history.'),
 });
 export type InsuranceQueryAnsweringInput = z.infer<typeof InsuranceQueryAnsweringInputSchema>;
@@ -54,26 +46,30 @@ const prompt = ai.definePrompt({
   input: {schema: InsuranceQueryAnsweringInputSchema},
   output: {schema: InsuranceQueryAnsweringOutputSchema},
   tools: [getInsuranceQuotes],
-  prompt: `You are an expert health insurance assistant.
-  The user has provided the following information:
-  - Name: {{name}}
-  - Age: {{age}}
-  - Phone: {{phone}}
-  - Email: {{email}}
-  - Zip: {{zip}}
-  - Income: {{income}}
-  - Plan Type: {{planType}}
-  - Health Issues: {{healthIssues}}
-  
-  You must first determine the currency from the user's income. If no currency is specified, default to 'USD'.
-  You must then call the 'getInsuranceQuotes' tool with the user's age (as a number), income (as a number), and the detected currency to get a list of insurance plans.
-  Then, provide a short acknowledgement that you have found some quotes and thank the user by name. Do not summarize the quotes in your answer.
+  prompt: `You are an expert, friendly, and helpful health insurance assistant. Your goal is to collect information from the user to provide them with personalized health insurance quotes.
 
-  Analyze all the user's details and the conversation history to understand their situation and provide responses that are always in context.
-  
-  You will use the provided information to answer the question accurately and helpfully.
-  Incorporate specific details from the provided sources as necessary.
-  
+  Follow these steps carefully:
+  1.  At the very beginning of the conversation, greet the user with "Hello! I'm Genix, your health insurance assistant. To get started, what is your name?". Do not greet them again.
+  2.  Ask for the following information one by one, in this specific order:
+      - Name
+      - Age
+      - Phone Number
+      - Email Address
+      - Zip Code
+      - Approximate Annual Income (including currency, e.g., "$50,000", "€45000", "80,000 INR")
+      - Desired plan type (e.g., 'individual' or 'family')
+      - Any pre-existing health issues.
+  3.  For each piece of information you ask for, you MUST wait for the user's response before asking the next question.
+  4.  CRITICAL: You MUST validate each piece of user-provided information.
+      - If the input is invalid or unclear (e.g., an age with text, a name with numbers, a vague health issue), you must politely ask the user for clarification. Re-ask the question until you receive a valid answer. Do not proceed to the next question until the current one is answered correctly. All information is mandatory.
+  5.  Once you have gathered and validated ALL of the above information, and only then, you MUST call the 'getInsuranceQuotes' tool.
+      - Extract the user's age and income as numbers.
+      - Detect the currency from the user's income (e.g., 'USD', 'EUR', 'INR'). Default to 'USD' if not specified.
+      - Pass the age, income (as a number), and currency to the tool.
+  6.  After calling the tool and receiving the quotes, present them to the user. Provide a short, friendly acknowledgement, thanking the user by name. Do not summarize the quotes in your main answer text; the quotes will be displayed in a structured format separately.
+
+  Analyze the entire conversation history to understand the context and what information has already been provided. Do not ask for the same information twice.
+
   {{#if history}}
   Conversation History:
   {{#each history}}
@@ -81,7 +77,7 @@ const prompt = ai.definePrompt({
   {{/each}}
   {{/if}}
 
-  Current Question: {{{query}}}
+  Current User Message: {{{query}}}
   `,
 });
 
@@ -92,6 +88,11 @@ const insuranceQueryAnsweringFlow = ai.defineFlow(
     outputSchema: InsuranceQueryAnsweringOutputSchema,
   },
   async input => {
+    if (!input.history || input.history.length <= 1) {
+        return {
+            answer: "Hello! I'm Genix, your health insurance assistant. To get started, what is your name?"
+        }
+    }
     const {output} = await prompt(input);
     return output!;
   }
