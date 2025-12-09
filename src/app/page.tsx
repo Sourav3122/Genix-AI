@@ -197,7 +197,7 @@ export default function Home() {
       <main className="flex w-full max-w-[52.92rem] h-[83.5vh] overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
         {showVoiceMode ? (
           <div
-            className="flex flex-1 flex-col items-center justify-center relative"
+            className="flex flex-1 flex-col items-center justify-start relative pt-20"
             style={{ backgroundColor: 'hsl(45 30% 92%)' }}
           >
             <div className="flex w-full justify-center items-center">
