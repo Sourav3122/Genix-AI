@@ -30,7 +30,7 @@ export default function Home() {
             {
               id: 'init-error',
               role: 'assistant',
-              content: "Hello! I'm Genix, your AI insurance assistant.",
+              content: "Hello! I'm Ava, your AI insurance assistant.",
               timestamp: new Date(),
             },
           ]);
@@ -39,7 +39,7 @@ export default function Home() {
             {
               id: 'init',
               role: 'assistant',
-              content: "Hello! I'm Genix, your AI insurance assistant.",
+              content: "Hello! I'm Ava, your AI insurance assistant.",
               timestamp: new Date(),
             },
           ]);

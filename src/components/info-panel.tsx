@@ -13,11 +13,11 @@ export default function InfoPanel() {
         <div className="flex flex-col items-center space-y-6 p-10 text-center">
           <Avatar className="h-32 w-32 border-4 border-white shadow-lg">
             {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
-            <AvatarFallback>G</AvatarFallback>
+            <AvatarFallback>A</AvatarFallback>
           </Avatar>
           <div className="space-y-2">
             <h2 className="text-2xl font-bold text-foreground">
-              Genix
+              Ava
             </h2>
             <p className="text-sm text-muted-foreground">
               Your Healthcare AI Assistant
@@ -31,7 +31,7 @@ export default function InfoPanel() {
           <div className="w-full space-y-3 pt-4 text-left">
             <div className="flex items-center gap-3 text-sm text-foreground/80">
               <Mail className="h-4 w-4 text-muted-foreground" />
-              <span>genix@aigenixsolutions.com</span>
+              <span>ava@aigenixsolutions.com</span>
             </div>
             <div className="flex items-center gap-3 text-sm text-foreground/80">
               <Phone className="h-4 w-4 text-muted-foreground" />
