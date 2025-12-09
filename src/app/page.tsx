@@ -12,8 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PhoneOff, Mic, MicOff } from 'lucide-react';
-import { Switch } from '@/components/ui/switch';
+import { PhoneOff } from 'lucide-react';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -99,7 +98,7 @@ export default function Home() {
   const [quotesGenerated, setQuotesGenerated] = useState(false);
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
-  const { isCallActive, start, stop, isAssistantSpeaking, isMuted, toggleMute } = useVapi();
+  const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
   const [isEnteringVoiceMode, setIsEnteringVoiceMode] = useState(false);
 
   useEffect(() => {
