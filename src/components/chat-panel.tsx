@@ -9,6 +9,7 @@ import { SendHorizonal, LoaderCircle, Mic, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import InsuranceQuote from './insurance-quote';
 
 interface ChatPanelProps {
   messages: Message[];
@@ -94,6 +95,13 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
                 )}
               >
                 <p className="whitespace-pre-wrap text-sm">{message.content}</p>
+                {message.quotes && message.quotes.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    {message.quotes.map((quote, index) => (
+                      <InsuranceQuote key={index} quote={quote} />
+                    ))}
+                  </div>
+                )}
               </div>
               {message.role === 'user' && (
                  <Avatar className="h-8 w-8 shrink-0 border">

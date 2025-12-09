@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { getAIResponse } from '@/app/actions';
-import type { Message } from '@/lib/types';
+import type { Message, Quote } from '@/lib/types';
 import ChatPanel from '@/components/chat-panel';
 import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
@@ -54,6 +54,7 @@ export default function Home() {
         role: 'assistant',
         content: result.answer,
         timestamp: new Date(),
+        quotes: result.quotes as Quote[] | undefined,
       };
       setMessages((prev) => [...prev, aiMessage]);
     }

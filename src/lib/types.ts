@@ -8,9 +8,15 @@ export type InsurancePlan = {
   coverage: {
     doctorVisits: string;
     prescriptions: string;
-    emergency: string;
-    specialists: string;
+...
   };
+};
+
+export type Quote = {
+  planName: string;
+  premium: number;
+  deductible: number;
+  copay: number;
 };
 
 export type Message = {
@@ -18,4 +24,5 @@ export type Message = {
   role: 'user' | 'assistant';
   content: string;
   timestamp: Date;
+  quotes?: Quote[];
 };

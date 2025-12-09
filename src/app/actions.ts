@@ -35,7 +35,7 @@ export async function getAIResponse(query: string, plan: InsurancePlan | null, h
       providerInformation: plan ? `Provider is ${plan.provider}.` : undefined,
       history: simpleHistory,
     });
-    return { answer: output.answer };
+    return { answer: output.answer, quotes: output.quotes };
   } catch (error) {
     console.error(error);
     return { error: 'Sorry, I encountered an error. Please try again.' };

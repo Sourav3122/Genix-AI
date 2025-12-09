@@ -11,6 +11,8 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { getInsuranceQuotes } from '../tools/get-insurance-quotes';
+import type { Quote } from '@/lib/types';
 
 const MessageSchema = z.object({
   role: z.enum(['user', 'assistant']),
@@ -28,6 +30,12 @@ export type InsuranceQueryAnsweringInput = z.infer<typeof InsuranceQueryAnswerin
 
 const InsuranceQueryAnsweringOutputSchema = z.object({
   answer: z.string().describe('The answer to the insurance plan question.'),
+  quotes: z.array(z.object({
+    planName: z.string(),
+    premium: z.number(),
+    deductible: z.number(),
+    copay: z.number(),
+  })).optional().describe('A list of insurance quotes.'),
 });
 export type InsuranceQueryAnsweringOutput = z.infer<typeof InsuranceQueryAnsweringOutputSchema>;
 
@@ -39,6 +47,7 @@ const prompt = ai.definePrompt({
   name: 'insuranceQueryAnsweringPrompt',
   input: {schema: InsuranceQueryAnsweringInputSchema},
   output: {schema: InsuranceQueryAnsweringOutputSchema},
+  tools: [getInsuranceQuotes],
   prompt: `You are an expert health insurance assistant. Your goal is to get all information as precise as possible, and also keep it super descriptive.
 
   Follow this flow:
@@ -50,7 +59,8 @@ const prompt = ai.definePrompt({
   6.  Finally, ask for their income.
   
   You must remember all the details the user provides. Do not ask for the same information twice.
-  After gathering all the necessary information, you can then proceed to answer their insurance-related questions.
+  After gathering all the necessary information, you must call the 'getInsuranceQuotes' tool with the user's age and income to get a list of insurance plans.
+  Then, you can then proceed to answer their insurance-related questions and display the quotes.
   
   Analyze all the user's details and the conversation history to understand their situation and provide responses that are always in context.
   
