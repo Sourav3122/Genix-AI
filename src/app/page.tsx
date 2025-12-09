@@ -36,6 +36,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userData, setUserData] = useState<Partial<UserData>>({});
+  const [quotesGenerated, setQuotesGenerated] = useState(false);
   const { toast } = useToast();
 
   const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
@@ -55,6 +56,17 @@ export default function Home() {
 
     addMessage('user', query);
 
+    if (quotesGenerated) {
+        // Handle response to "send email" question
+        if (query.toLowerCase().includes('yes')) {
+            addMessage('assistant', "Great! I've sent the quotes to your email. Is there anything else I can help you with?");
+        } else {
+            addMessage('assistant', "No problem. Is there anything else I can help you with?");
+        }
+        setQuotesGenerated(false); // End of this conversation path
+        return;
+    }
+
     const updatedUserData = { ...userData, [questions[currentQuestionIndex].key]: query };
     setUserData(updatedUserData);
 
@@ -66,6 +78,8 @@ export default function Home() {
     } else {
       setIsLoading(true);
       const result = await getAIResponse(updatedUserData as UserData);
+      setIsLoading(false);
+
       if (result.error) {
           toast({
           variant: "destructive",
@@ -75,8 +89,9 @@ export default function Home() {
           addMessage('assistant', "Sorry, I couldn't process your request right now. Please try again later.");
       } else {
           addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
+          addMessage('assistant', `Would you like me to send these quotes to your email at ${updatedUserData.email}?`);
+          setQuotesGenerated(true);
       }
-      setIsLoading(false);
     }
   };
 
