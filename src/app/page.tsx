@@ -34,8 +34,11 @@ const validateInput = (key: string, value: string): string | null => {
       }
       break;
     case 'age':
-      const age = parseInt(value, 10);
-      if (isNaN(age) || age < 18 || age > 75) {
+      const ageNum = parseInt(value, 10);
+      if (isNaN(ageNum) || !/^\d+$/.test(value)) {
+        return 'Please enter a valid age using only numbers.';
+      }
+      if (ageNum < 18 || ageNum > 75) {
         return 'Please enter a valid age between 18 and 75.';
       }
       break;
