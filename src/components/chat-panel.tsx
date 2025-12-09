@@ -15,9 +15,10 @@ interface ChatPanelProps {
   messages: Message[];
   isLoading: boolean;
   onSendMessage: (query: string) => void;
+  onVoiceModeClick: () => void;
 }
 
-export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPanelProps) {
+export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceModeClick }: ChatPanelProps) {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
@@ -147,6 +148,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
               variant="ghost"
               disabled={isLoading}
               aria-label="Use microphone"
+              onClick={onVoiceModeClick}
             >
               <AudioLines className="h-5 w-5" />
             </Button>
