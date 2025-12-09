@@ -45,7 +45,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
 
   return (
     <div className="flex flex-1 flex-col lg:w-2/3">
-       <header className="border-b bg-card">
+       <header className="bg-card">
         <div className="flex h-16 items-center justify-between px-6">
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
@@ -103,7 +103,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
           )}
         </div>
       </ScrollArea>
-      <div className="border-t bg-card p-4">
+      <div className="bg-card p-4">
         <div className="relative">
           <Textarea
             ref={inputRef}
