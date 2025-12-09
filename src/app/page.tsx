@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
+import { cn } from '@/lib/utils';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -94,7 +95,7 @@ export default function Home() {
   const [quotesGenerated, setQuotesGenerated] = useState(false);
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
-  const { isCallActive, start, stop } = useVapi();
+  const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
 
   const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
     const newMessage: Message = {
@@ -183,7 +184,10 @@ export default function Home() {
             className="flex flex-1 flex-col items-center justify-center"
             style={{ backgroundColor: 'hsl(45 29% 92%)' }}
           >
-            <Avatar className="h-48 w-48 border-8 border-white shadow-lg">
+            <Avatar className={cn(
+              "h-48 w-48 border-8 border-white shadow-lg transition-colors duration-300",
+              isAssistantSpeaking && "border-green-500"
+            )}>
               {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
               <AvatarFallback>G</AvatarFallback>
             </Avatar>
