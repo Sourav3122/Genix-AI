@@ -21,9 +21,11 @@ const MessageSchema = z.object({
 
 const InsuranceQueryAnsweringInputSchema = z.object({
   query: z.string().describe('The question about the insurance plan.'),
-  planDetails: z.string().optional().describe('Optional details about the insurance plan.'),
-  coverageOptions: z.string().optional().describe('Optional coverage options for the insurance plan.'),
-  providerInformation: z.string().optional().describe('Optional information about the insurance provider.'),
+  name: z.string().optional().describe('The user\'s name'),
+  age: z.string().optional().describe('The user\'s age'),
+  phone: z.string().optional().describe('The user\'s phone number'),
+  zip: z.string().optional().describe('The user\'s zip code'),
+  income: z.string().optional().describe('The user\'s income'),
   history: z.array(MessageSchema).optional().describe('The conversation history.'),
 });
 export type InsuranceQueryAnsweringInput = z.infer<typeof InsuranceQueryAnsweringInputSchema>;
@@ -48,20 +50,17 @@ const prompt = ai.definePrompt({
   input: {schema: InsuranceQueryAnsweringInputSchema},
   output: {schema: InsuranceQueryAnsweringOutputSchema},
   tools: [getInsuranceQuotes],
-  prompt: `You are an expert health insurance assistant. Your goal is to get all information as precise as possible, and also keep it super descriptive.
+  prompt: `You are an expert health insurance assistant.
+  The user has provided the following information:
+  - Name: {{name}}
+  - Age: {{age}}
+  - Phone: {{phone}}
+  - Zip: {{zip}}
+  - Income: {{income}}
+  
+  You must call the 'getInsuranceQuotes' tool with the user's age and income to get a list of insurance plans.
+  Then, provide a summary of the quotes and thank the user by name.
 
-  Follow this flow:
-  1.  Start with a friendly greeting.
-  2.  When the user greets back, then ask for their name.
-  3.  After getting the name, ask for their age.
-  4.  Then, ask for their phone number.
-  5.  Then, ask for their zip code.
-  6.  Finally, ask for their income.
-  
-  You must remember all the details the user provides. Do not ask for the same information twice.
-  After gathering all the necessary information, you must call the 'getInsuranceQuotes' tool with the user's age and income to get a list of insurance plans.
-  Then, you can then proceed to answer their insurance-related questions and display the quotes.
-  
   Analyze all the user's details and the conversation history to understand their situation and provide responses that are always in context.
   
   You will use the provided information to answer the question accurately and helpfully.
@@ -75,18 +74,6 @@ const prompt = ai.definePrompt({
   {{/if}}
 
   Current Question: {{{query}}}
-
-  {{#if planDetails}}
-  Plan Details: {{{planDetails}}}
-  {{/if}}
-
-  {{#if coverageOptions}}
-  Coverage Options: {{{coverageOptions}}}
-  {{/if}}
-
-  {{#if providerInformation}}
-  Provider Information: {{{providerInformation}}}
-  {{/if}}
   `,
 });
 

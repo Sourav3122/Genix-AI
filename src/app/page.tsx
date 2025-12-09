@@ -2,10 +2,12 @@
 
 import { useState, useRef } from 'react';
 import { getAIResponse } from '@/app/actions';
-import type { Message, Quote } from '@/lib/types';
+import type { Message, Quote, UserData } from '@/lib/types';
 import ChatPanel from '@/components/chat-panel';
 import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
+
+type ConversationStep = 'greeting' | 'name' | 'age' | 'phone' | 'zip' | 'income' | 'done';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([
@@ -17,48 +19,87 @@ export default function Home() {
     },
   ]);
   const [isLoading, setIsLoading] = useState(false);
+  const [conversationStep, setConversationStep] = useState<ConversationStep>('greeting');
+  const [userData, setUserData] = useState<Partial<UserData>>({});
   const { toast } = useToast();
+
+  const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
+    const newMessage: Message = {
+      id: `${role}-${Date.now()}`,
+      role: role,
+      content: content,
+      timestamp: new Date(),
+      quotes,
+    };
+    setMessages((prev) => [...prev, newMessage]);
+    return newMessage;
+  };
 
   const handleSendMessage = async (query: string) => {
     if (!query.trim()) return;
-
-    const userMessage: Message = {
-      id: `user-${Date.now()}`,
-      role: 'user',
-      content: query,
-      timestamp: new Date(),
-    };
     
-    const newMessages = [...messages, userMessage];
-    setMessages(newMessages);
+    addMessage('user', query);
     setIsLoading(true);
 
-    const result = await getAIResponse(query, null, newMessages);
+    let nextStep: ConversationStep = conversationStep;
+    const updatedUserData = { ...userData };
 
-    if (result.error) {
-       toast({
-        variant: "destructive",
-        title: "Error",
-        description: result.error,
-      });
-      const errorMessage: Message = {
-        id: `err-${Date.now()}`,
-        role: 'assistant',
-        content: "Sorry, I couldn't process your request right now. Please try again later.",
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, errorMessage]);
-    } else {
-      const aiMessage: Message = {
-        id: `ai-${Date.now()}`,
-        role: 'assistant',
-        content: result.answer,
-        timestamp: new Date(),
-        quotes: result.quotes as Quote[] | undefined,
-      };
-      setMessages((prev) => [...prev, aiMessage]);
+    if (conversationStep === 'greeting') {
+      nextStep = 'name';
+      setTimeout(() => {
+        addMessage('assistant', 'Great! To get started, could you please tell me your name?');
+        setIsLoading(false);
+      }, 500);
+    } else if (conversationStep === 'name') {
+      updatedUserData.name = query;
+      nextStep = 'age';
+      setTimeout(() => {
+        addMessage('assistant', `Thanks, ${query}. What is your age?`);
+        setIsLoading(false);
+      }, 500);
+    } else if (conversationStep === 'age') {
+      updatedUserData.age = query;
+      nextStep = 'phone';
+      setTimeout(() => {
+        addMessage('assistant', 'Got it. What is your phone number?');
+        setIsLoading(false);
+      }, 500);
+    } else if (conversationStep === 'phone') {
+      updatedUserData.phone = query;
+      nextStep = 'zip';
+       setTimeout(() => {
+        addMessage('assistant', 'Perfect. What is your zip code?');
+        setIsLoading(false);
+      }, 500);
+    } else if (conversationStep === 'zip') {
+      updatedUserData.zip = query;
+      nextStep = 'income';
+       setTimeout(() => {
+        addMessage('assistant', 'And finally, what is your approximate annual income?');
+        setIsLoading(false);
+      }, 500);
+    } else if (conversationStep === 'income') {
+      updatedUserData.income = query;
+      nextStep = 'done';
+      
+      const finalUserData = updatedUserData as UserData;
+      const result = await getAIResponse(query, finalUserData, messages);
+
+      if (result.error) {
+         toast({
+          variant: "destructive",
+          title: "Error",
+          description: result.error,
+        });
+        addMessage('assistant', "Sorry, I couldn't process your request right now. Please try again later.");
+      } else {
+        addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
+      }
+      setIsLoading(false);
     }
-    setIsLoading(false);
+
+    setUserData(updatedUserData);
+    setConversationStep(nextStep);
   };
 
   return (

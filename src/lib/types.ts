@@ -26,3 +26,11 @@ export type Message = {
   timestamp: Date;
   quotes?: Quote[];
 };
+
+export type UserData = {
+  name: string;
+  age: string;
+  phone: string;
+  zip: string;
+  income: string;
+};
