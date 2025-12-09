@@ -4,33 +4,33 @@
 
 @layer base {
   :root {
-    --background: 255 60% 97%; /* Lighter lavender - very close to white */
-    --foreground: 240 10% 20%;
+    --background: 202 46% 77%; /* #9CC6DB */
+    --foreground: 210 20% 20%;
     
-    --card: 255 60% 99%; /* Even lighter lavender for cards */
-    --card-foreground: 240 10% 20%;
+    --card: 202 46% 87%; /* Lighter shade of #9CC6DB for cards */
+    --card-foreground: 210 20% 20%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 20%;
+    --popover-foreground: 210 20% 20%;
     
-    --primary: 260 80% 65%; /* Soft Purple */
-    --primary-foreground: 255 100% 100%; /* White text on primary */
+    --primary: 210 50% 50%; /* A complementary blue */
+    --primary-foreground: 0 0% 100%; 
     
-    --secondary: 255 60% 97%; /* Lighter lavender */
-    --secondary-foreground: 240 10% 20%;
+    --secondary: 202 46% 87%; /* Lighter shade of #9CC6DB */
+    --secondary-foreground: 210 20% 20%;
     
-    --muted: 260 80% 95%; /* Very light purple for available badge bg */
-    --muted-foreground: 260 50% 50%; /* Darker purple for available badge text */
+    --muted: 202 40% 92%; 
+    --muted-foreground: 210 30% 40%;
 
-    --accent: 260 80% 97%; /* A light purple for hover states */
-    --accent-foreground: 240 10% 20%;
+    --accent: 202 46% 82%; /* A slightly different shade for hover states */
+    --accent-foreground: 210 20% 20%;
     
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 260 20% 90%;
-    --input: 260 80% 97%; /* Light purple for input background */
-    --ring: 260 80% 70%; 
+    --border: 202 30% 85%;
+    --input: 202 40% 92%;
+    --ring: 210 50% 60%; 
 
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -48,25 +48,25 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    --background: 240 5% 10%;
-    --foreground: 240 5% 95%;
-    --card: 240 5% 12%;
-    --card-foreground: 240 5% 95%;
-    --popover: 240 5% 12%;
-    --popover-foreground: 240 5% 95%;
-    --primary: 260 80% 65%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 5% 20%;
-    --secondary-foreground: 240 5% 95%;
-    --muted: 260 80% 20%;
-    --muted-foreground: 260 50% 60%;
-    --accent: 240 5% 20%;
-    --accent-foreground: 240 5% 95%;
+    --background: 210 15% 10%;
+    --foreground: 210 10% 95%;
+    --card: 210 15% 12%;
+    --card-foreground: 210 10% 95%;
+    --popover: 210 15% 12%;
+    --popover-foreground: 210 10% 95%;
+    --primary: 202 46% 77%; /* #9CC6DB */
+    --primary-foreground: 210 20% 10%;
+    --secondary: 210 15% 20%;
+    --secondary-foreground: 210 10% 95%;
+    --muted: 210 15% 25%;
+    --muted-foreground: 210 10% 70%;
+    --accent: 210 15% 22%;
+    --accent-foreground: 210 10% 95%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5% 25%;
-    --input: 240 5% 25%;
-    --ring: 260 80% 70%;
+    --border: 210 15% 30%;
+    --input: 210 15% 30%;
+    --ring: 202 46% 77%; /* #9CC6DB */
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
