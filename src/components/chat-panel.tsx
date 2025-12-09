@@ -31,6 +31,12 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
     }
   }, [messages]);
 
+  useEffect(() => {
+    if (!isLoading && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isLoading]);
+
   const handleSend = () => {
     if (inputRef.current?.value) {
       onSendMessage(inputRef.current.value);
