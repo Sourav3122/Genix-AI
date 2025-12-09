@@ -200,7 +200,7 @@ export default function Home() {
             className="flex flex-1 flex-col items-center justify-start relative pt-20"
             style={{ backgroundColor: 'hsl(45 30% 92%)' }}
           >
-            <div className="relative flex w-full justify-center">
+            <div className="flex flex-col items-center gap-8">
               <Avatar className={cn(
                 "h-72 w-72 border-8 border-white shadow-lg transition-colors duration-300",
                 isAssistantSpeaking && "border-green-500"
@@ -208,11 +208,9 @@ export default function Home() {
                 {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
-              <div className="absolute right-10 top-1/2 -translate-y-1/2">
-                  <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
-                      <PhoneOff className="h-7 w-7" />
-                  </Button>
-              </div>
+              <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
+                  <PhoneOff className="h-7 w-7" />
+              </Button>
             </div>
           </div>
         ) : (
