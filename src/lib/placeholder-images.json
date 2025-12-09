@@ -3,8 +3,8 @@
     {
       "id": "user-avatar",
       "description": "User avatar in chat",
-      "imageUrl": "https://images.unsplash.com/photo-1544725176-7c40e5a71c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmZW1hbGUlMjBhdmF0YXJ8ZW58MHx8fHwxNzIyMDAzMTM5fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "female avatar"
+      "imageUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwYXZhdGFyfGVufDB8fHx8MTcyMjI3NzgwOXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "male avatar"
     },
     {
       "id": "assistant-avatar",
