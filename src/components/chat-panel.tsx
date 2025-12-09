@@ -81,7 +81,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
                 className={cn(
                   'max-w-md rounded-xl p-3 shadow-sm',
                   message.role === 'user'
-                    ? 'bg-primary text-primary-foreground rounded-br-none'
+                    ? 'bg-blue-800 text-white rounded-br-none'
                     : 'bg-secondary text-secondary-foreground rounded-bl-none'
                 )}
               >
