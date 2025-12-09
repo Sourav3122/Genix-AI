@@ -122,7 +122,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
           <Textarea
             ref={inputRef}
             placeholder="Tell me about your insurance needs..."
-            className="min-h-[48px] resize-none rounded-2xl pr-24 bg-input"
+            className="min-h-[48px] resize-none rounded-2xl pr-24 bg-input placeholder:text-muted-foreground/80"
             onKeyDown={handleKeyDown}
             disabled={isLoading}
           />
