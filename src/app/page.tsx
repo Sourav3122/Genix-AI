@@ -210,16 +210,16 @@ export default function Home() {
   const showVoiceMode = isEnteringVoiceMode || isCallActive;
 
   return (
-    <div className="flex h-screen w-full flex-col bg-background p-4 gap-4 items-center justify-center">
-      <main className="flex w-full max-w-[52.92rem] h-[83.5vh] overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
+    <div className="flex h-screen w-full flex-col bg-background p-2 sm:p-4 gap-4 items-center justify-center">
+      <main className="flex w-full h-full max-w-4xl overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
         {showVoiceMode ? (
           <div
-            className="flex flex-1 flex-col items-center justify-start relative pt-20"
+            className="flex flex-1 flex-col items-center justify-center relative p-4"
             style={{ backgroundColor: 'hsl(45 30% 92%)' }}
           >
-            <div className="flex flex-col items-center gap-8 mt-[20px]">
+            <div className="flex flex-col items-center gap-8">
               <Avatar className={cn(
-                "h-72 w-72 border-8 border-white shadow-lg transition-colors duration-300",
+                "h-48 w-48 sm:h-64 sm:w-64 lg:h-72 lg:w-72 border-8 border-white shadow-lg transition-colors duration-300",
                 isAssistantSpeaking && "border-green-500"
               )}>
                 {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}

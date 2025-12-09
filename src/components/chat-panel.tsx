@@ -70,19 +70,19 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
   };
 
   return (
-    <div className="flex flex-1 flex-col lg:w-2/3">
+    <div className="flex flex-1 flex-col lg:w-2/3 min-w-0">
        <header className="bg-card">
-        <div className="flex h-16 items-center justify-between px-6">
+        <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
               {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
               <AvatarFallback>GNX</AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2">
-              <h1 className="font-semibold text-lg text-foreground">
+              <h1 className="font-semibold text-lg text-foreground truncate">
                 Genix
               </h1>
-              <div className="relative flex h-2.5 w-2.5">
+              <div className="relative flex h-2.5 w-2.5 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
               </div>
@@ -90,7 +90,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="shrink-0">
                 <Globe className="h-5 w-5 text-muted-foreground" />
               </Button>
             </DropdownMenuTrigger>
@@ -122,7 +122,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
               )}
               <div
                 className={cn(
-                  'max-w-md rounded-xl p-3 shadow-sm',
+                  'max-w-[85%] sm:max-w-md rounded-xl p-3 shadow-sm',
                   message.role === 'user'
                     ? 'bg-primary text-primary-foreground rounded-br-none'
                     : 'bg-secondary text-secondary-foreground rounded-bl-none'
