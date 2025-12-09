@@ -45,25 +45,30 @@ export const getInsuranceQuotes = ai.defineTool(
     const currencySymbol = currencySymbols[currencyCode] || '$';
 
     const incomeInUSD = input.income / conversionRate;
+    
+    // Base deductibles can still be influenced by income or other factors
+    const baseDeductibleBronze = incomeInUSD * 0.4;
+    const baseDeductibleSilver = incomeInUSD * 0.2;
+    const baseDeductibleGold = incomeInUSD * 0.1;
 
     const mockQuotes = [
       {
         planName: 'Bronze Plan',
-        premium: 50 + (input.age * 1.5) + (incomeInUSD * 0.005),
-        deductible: incomeInUSD * 0.4,
-        copay: 80,
+        premium: baseDeductibleBronze / 11,
+        deductible: baseDeductibleBronze,
+        copay: (baseDeductibleBronze / 11) / 3,
       },
       {
         planName: 'Silver Plan',
-        premium: 100 + (input.age * 2) + (incomeInUSD * 0.01),
-        deductible: incomeInUSD * 0.2,
-        copay: 50,
+        premium: baseDeductibleSilver / 9,
+        deductible: baseDeductibleSilver,
+        copay: (baseDeductibleSilver / 9) / 3,
       },
       {
         planName: 'Gold Plan',
-        premium: 150 + (input.age * 2.5) + (incomeInUSD * 0.02),
-        deductible: incomeInUSD * 0.1,
-        copay: 30,
+        premium: baseDeductibleGold / 7,
+        deductible: baseDeductibleGold,
+        copay: (baseDeductibleGold / 7) / 3,
       },
     ];
 
