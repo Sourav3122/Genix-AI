@@ -12,9 +12,9 @@ const questions = [
   { key: 'age', question: 'Great! What is your age?', validation: 'age' },
   { key: 'phone', question: 'Thanks. What is your 10-digit phone number?', validation: 'phone' },
   { key: 'email', question: 'And your email address?', validation: 'email' },
-  { key: 'zip', question: 'What is your zip code?' },
+  { key: 'zip', question: 'What is your zip code?', validation: 'zip' },
   { key: 'income', question: 'Thank you! What is your approximate annual income?' },
-  { key: 'planType', question: 'Would you like an individual plan or a family plan?' },
+  { key: 'planType', question: 'Would you like an individual plan or a family plan?', validation: 'planType' },
   { key: 'healthIssues', question: 'Finally, do you have any pre-existing health issues? If so, please specify. If not, just say no.' },
 ];
 
@@ -41,7 +41,7 @@ const validateInput = (key: string, value: string): string | null => {
       break;
     case 'phone':
       if (!/^\d{10}$/.test(value)) {
-        return 'Please enter a valid 10-digit phone number.';
+        return 'Please enter your phone number.';
       }
       break;
     case 'email':
@@ -49,6 +49,17 @@ const validateInput = (key: string, value: string): string | null => {
           return 'Please enter a valid email address (e.g., example@domain.com).';
       }
       break;
+    case 'zip':
+        if (!/^\d{1,8}$/.test(value)) {
+            return 'Please enter a valid zip code (up to 8 digits).';
+        }
+        break;
+    case 'planType':
+        const plan = value.toLowerCase();
+        if (plan !== 'individual' && plan !== 'family') {
+            return 'Please specify either "individual" or "family".';
+        }
+        break;
     default:
       break;
   }
@@ -96,6 +107,9 @@ export default function Home() {
         }, 3000);
       } else {
         addMessage('assistant', "No problem. The session has now ended. Please refresh to start a new conversation.");
+         setTimeout(() => {
+          window.location.reload();
+        }, 3000);
       }
       setQuotesGenerated(false);
       return;
