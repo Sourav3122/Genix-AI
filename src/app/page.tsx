@@ -210,16 +210,6 @@ export default function Home() {
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
               <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-2">
-                    <MicOff className={cn("h-6 w-6", isMuted ? "text-destructive" : "text-muted-foreground")} />
-                    <Switch
-                      checked={!isMuted}
-                      onCheckedChange={toggleMute}
-                      className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-background"
-                      aria-label="Toggle Mute"
-                    />
-                    <Mic className={cn("h-6 w-6", !isMuted ? "text-green-500" : "text-muted-foreground")} />
-                  </div>
                   <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
                       <PhoneOff className="h-7 w-7" />
                   </Button>
