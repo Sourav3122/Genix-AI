@@ -99,7 +99,7 @@ export default function Home() {
   const [quotesGenerated, setQuotesGenerated] = useState(false);
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
-  const { isCallActive, start, stop, isAssistantSpeaking, isMuted, toggleMute } = useVapi();
+  const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
   const [isEnteringVoiceMode, setIsEnteringVoiceMode] = useState(false);
 
   useEffect(() => {
@@ -210,9 +210,6 @@ export default function Home() {
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
               <div className="flex items-center gap-4">
-                  <Button onClick={toggleMute} variant={isMuted ? "outline" : "default"} size="icon" className={cn("h-14 w-14 rounded-full", !isMuted && "bg-green-500 hover:bg-green-600")}>
-                    {isMuted ? <MicOff className="h-7 w-7 text-red-500" /> : <Mic className="h-7 w-7" />}
-                  </Button>
                   <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
                       <PhoneOff className="h-7 w-7" />
                   </Button>
