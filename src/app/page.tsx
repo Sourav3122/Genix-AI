@@ -175,7 +175,7 @@ export default function Home() {
     <div className="flex h-screen w-full flex-col bg-background p-4 gap-4 items-center justify-center">
       <main className="flex w-full max-w-[52.92rem] h-[83.5vh] overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
         {isVoiceMode ? (
-          <div className="flex flex-1 flex-col items-center justify-center">
+          <div className="flex flex-1 flex-col items-center justify-center bg-card">
             <Avatar className="h-48 w-48 border-8 border-white shadow-lg">
               {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
               <AvatarFallback>G</AvatarFallback>
