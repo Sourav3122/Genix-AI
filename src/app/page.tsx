@@ -199,7 +199,7 @@ export default function Home() {
             className="flex flex-1 flex-col items-center justify-start relative pt-20"
             style={{ backgroundColor: 'hsl(45 30% 92%)' }}
           >
-            <div className="flex flex-col items-center gap-8 mt-[10px]">
+            <div className="flex flex-col items-center gap-8 mt-[20px]">
               <Avatar className={cn(
                 "h-72 w-72 border-8 border-white shadow-lg transition-colors duration-300",
                 isAssistantSpeaking && "border-green-500"
