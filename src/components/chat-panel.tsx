@@ -23,10 +23,11 @@ interface ChatPanelProps {
   isLoading: boolean;
   onSendMessage: (query: string) => void;
   onVoiceModeClick: () => void;
+  isConnecting: boolean;
   isVoiceMode: boolean;
 }
 
-export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceModeClick, isVoiceMode }: ChatPanelProps) {
+export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceModeClick, isConnecting, isVoiceMode }: ChatPanelProps) {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
@@ -166,10 +167,10 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
             placeholder={t('textareaPlaceholder')}
             className="min-h-[48px] resize-none rounded-2xl pr-24 bg-input placeholder:text-muted-foreground/80"
             onKeyDown={handleKeyDown}
-            disabled={isLoading || isVoiceMode}
+            disabled={isLoading || isVoiceMode || isConnecting}
           />
           <div className="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
-            <Button
+             <Button
               type="button"
               size="icon"
               variant={isVoiceMode ? 'destructive' : 'ghost'}
@@ -177,14 +178,20 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
               aria-label={t('useMicrophone')}
               onClick={onVoiceModeClick}
             >
-              {isVoiceMode ? <MicOff className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
+              {isConnecting ? (
+                  <LoaderCircle className="h-5 w-5 animate-spin" />
+              ) : isVoiceMode ? (
+                  <MicOff className="h-5 w-5" />
+              ) : (
+                  <AudioLines className="h-5 w-5" />
+              )}
             </Button>
             <Button
               type="submit"
               size="icon"
               className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={handleSend}
-              disabled={isLoading || isVoiceMode}
+              disabled={isLoading || isVoiceMode || isConnecting}
               aria-label={t('sendMessage')}
             >
               <SendHorizonal className="h-5 w-5" />

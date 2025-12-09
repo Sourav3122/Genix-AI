@@ -11,7 +11,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PhoneOff, Mic, MicOff } from 'lucide-react';
+import { PhoneOff, Mic, MicOff, LoaderCircle } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 
 
@@ -207,45 +207,48 @@ export default function Home() {
     }
   }
 
-  const showVoiceMode = isEnteringVoiceMode || isCallActive;
+  const showVoiceMode = isCallActive;
 
   return (
-    <div className="flex h-screen w-full flex-col bg-background p-2 sm:p-4 gap-4 items-center justify-center">
-      <main className="flex w-full h-[80%] max-w-4xl overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
-        {showVoiceMode ? (
-          <div
-            className="flex flex-1 flex-col items-center justify-center relative p-4"
-            style={{ backgroundColor: 'hsl(45 30% 92%)' }}
-          >
-            <div className="flex flex-col items-center gap-8">
-              <Avatar className={cn(
-                "h-48 w-48 sm:h-64 sm:w-64 lg:h-72 lg:w-72 border-8 border-white shadow-lg transition-colors duration-300",
-                isAssistantSpeaking && "border-green-500"
-              )}>
-                {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
-                <AvatarFallback>G</AvatarFallback>
-              </Avatar>
-              <div className="flex items-center gap-4">
-                  <Button onClick={stop} variant="destructive" className="rounded-lg">
-                      <PhoneOff className="h-5 w-5 mr-2" />
-                      {t('disconnect')}
-                  </Button>
+    <div className="flex h-screen w-full flex-col bg-background">
+      <div className="flex-1 flex flex-col items-center justify-center p-2 sm:p-4 gap-4 min-h-0">
+        <main className="flex w-full h-full max-w-4xl overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
+          {showVoiceMode ? (
+            <div
+              className="flex flex-1 flex-col items-center justify-center relative p-4"
+              style={{ backgroundColor: 'hsl(45 30% 92%)' }}
+            >
+              <div className="flex flex-col items-center gap-8">
+                <Avatar className={cn(
+                  "h-48 w-48 sm:h-64 sm:w-64 lg:h-72 lg:w-72 border-8 border-white shadow-lg transition-colors duration-300",
+                  isAssistantSpeaking && "border-green-500"
+                )}>
+                  {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
+                  <AvatarFallback>G</AvatarFallback>
+                </Avatar>
+                <div className="flex items-center gap-4">
+                    <Button onClick={stop} variant="destructive" className="rounded-lg">
+                        <PhoneOff className="h-5 w-5 mr-2" />
+                        {t('disconnect')}
+                    </Button>
+                </div>
               </div>
             </div>
-          </div>
-        ) : (
-          <div className="flex flex-1 flex-col lg:flex-row">
-            <ChatPanel
-              messages={messages}
-              isLoading={isLoading}
-              onSendMessage={handleSendMessage}
-              onVoiceModeClick={handleVoiceModeToggle}
-              isVoiceMode={showVoiceMode}
-            />
-            <InfoPanel />
-          </div>
-        )}
-      </main>
+          ) : (
+            <div className="flex flex-1 flex-col lg:flex-row min-h-0">
+              <ChatPanel
+                messages={messages}
+                isLoading={isLoading}
+                onSendMessage={handleSendMessage}
+                onVoiceModeClick={handleVoiceModeToggle}
+                isConnecting={isEnteringVoiceMode && !isCallActive}
+                isVoiceMode={isCallActive}
+              />
+              <InfoPanel />
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   );
 }
