@@ -210,7 +210,7 @@ export default function Home() {
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
               <div className="flex items-center gap-4">
-                  <Button onClick={stop} variant="destructive">
+                  <Button onClick={stop} variant="destructive" className="scale-110">
                       <PhoneOff className="h-5 w-5 mr-2" />
                       Disconnect
                   </Button>
