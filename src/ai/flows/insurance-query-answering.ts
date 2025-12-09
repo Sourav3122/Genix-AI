@@ -59,7 +59,7 @@ const prompt = ai.definePrompt({
   - Income: {{income}}
   
   You must call the 'getInsuranceQuotes' tool with the user's age and income to get a list of insurance plans.
-  Then, provide a summary of the quotes and thank the user by name.
+  Then, provide a short acknowledgement that you have found some quotes and thank the user by name. Do not summarize the quotes in your answer.
 
   Analyze all the user's details and the conversation history to understand their situation and provide responses that are always in context.
   
