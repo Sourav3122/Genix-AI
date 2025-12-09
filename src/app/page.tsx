@@ -12,7 +12,7 @@ export default function Home() {
     {
       id: 'init',
       role: 'assistant',
-      content: "Hello! I'm Genix, your AI insurance assistant.",
+      content: "Hello! I'm Genix, your expert health insurance assistant. To get started, could you please tell me your name?",
       timestamp: new Date(),
     },
   ]);
