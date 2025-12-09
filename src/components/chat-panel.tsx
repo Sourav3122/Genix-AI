@@ -54,9 +54,15 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
               {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
               <AvatarFallback>GNX</AvatarFallback>
             </Avatar>
-            <h1 className="font-semibold text-lg text-foreground">
-              Genix
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="font-semibold text-lg text-foreground">
+                Genix
+              </h1>
+              <div className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+              </div>
+            </div>
           </div>
           <Button variant="ghost" size="icon">
             <Globe className="h-5 w-5 text-muted-foreground" />
