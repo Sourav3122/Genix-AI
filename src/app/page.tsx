@@ -12,7 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Mic, MicOff, PhoneOff } from 'lucide-react';
+import { PhoneOff } from 'lucide-react';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -98,7 +98,7 @@ export default function Home() {
   const [quotesGenerated, setQuotesGenerated] = useState(false);
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
-  const { isCallActive, start, stop, isAssistantSpeaking, isMuted, toggleMute } = useVapi();
+  const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
   const [isEnteringVoiceMode, setIsEnteringVoiceMode] = useState(false);
 
   useEffect(() => {
@@ -208,19 +208,6 @@ export default function Home() {
               <AvatarFallback>G</AvatarFallback>
             </Avatar>
             <div className="absolute bottom-10 flex w-full justify-center items-center px-10">
-                <div className="flex-1 flex justify-start">
-                    <Button
-                      onClick={toggleMute}
-                      variant={isMuted ? "destructive" : "default"}
-                      size="icon"
-                      className={cn(
-                        "h-14 w-14 rounded-full text-white",
-                        !isMuted ? "bg-green-500 hover:bg-green-600" : "bg-red-500 hover:bg-red-600"
-                      )}
-                    >
-                      {isMuted ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
-                    </Button>
-                </div>
                 <div className="flex-1 flex justify-end">
                     <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
                         <PhoneOff className="h-7 w-7" />
