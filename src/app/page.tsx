@@ -35,7 +35,7 @@ export default function Home() {
 
   const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
     const newMessage: Message = {
-      id: `${role}-${Date.now()}`,
+      id: `${role}-${Date.now()}-${Math.random()}`,
       role: role,
       content: content,
       timestamp: new Date(),
