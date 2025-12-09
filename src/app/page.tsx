@@ -10,10 +10,10 @@ import { useToast } from '@/hooks/use-toast';
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
   { key: 'age', question: 'Great! What is your age?', validation: 'age' },
-  { key: 'phone', question: 'Thanks. What is your 10-digit phone number?', validation: 'phone' },
+  { key: 'phone', question: 'Thanks. Please enter your phone number?', validation: 'phone' },
   { key: 'email', question: 'And your email address?', validation: 'email' },
   { key: 'zip', question: 'What is your zip code?', validation: 'zip' },
-  { key: 'income', question: 'Thank you! What is your approximate annual income?' },
+  { key: 'income', question: 'Thank you! What is your approximate annual income?', validation: 'income' },
   { key: 'planType', question: 'Would you like an individual plan or a family plan?', validation: 'planType' },
   { key: 'healthIssues', question: 'Finally, do you have any pre-existing health issues? If so, please specify. If not, just say no.' },
 ];
@@ -41,7 +41,7 @@ const validateInput = (key: string, value: string): string | null => {
       break;
     case 'phone':
       if (!/^\d{10}$/.test(value)) {
-        return 'Please enter your phone number.';
+        return 'Please enter your 10-digit phone number.';
       }
       break;
     case 'email':
@@ -54,6 +54,12 @@ const validateInput = (key: string, value: string): string | null => {
             return 'Please enter a valid zip code (up to 8 digits).';
         }
         break;
+    case 'income':
+      const income = parseFloat(value.replace(/[^0-9.-]+/g,""));
+      if (isNaN(income) || income <= 0) {
+        return 'Please enter a valid income as a positive number.';
+      }
+      break;
     case 'planType':
         const plan = value.toLowerCase();
         if (plan !== 'individual' && plan !== 'family') {
