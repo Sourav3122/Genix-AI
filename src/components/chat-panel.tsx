@@ -5,7 +5,7 @@ import type { Message } from '@/lib/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { SendHorizonal, LoaderCircle, Mic, Globe } from 'lucide-react';
+import { SendHorizonal, LoaderCircle, AudioLines, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -148,7 +148,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
               disabled={isLoading}
               aria-label="Use microphone"
             >
-              <Mic className="h-5 w-5" />
+              <AudioLines className="h-5 w-5" />
             </Button>
             <Button
               type="submit"
