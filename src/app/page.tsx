@@ -6,7 +6,6 @@ import type { Message } from '@/lib/types';
 import ChatPanel from '@/components/chat-panel';
 import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
-import { Header } from '@/components/header';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);

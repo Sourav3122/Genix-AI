@@ -20,6 +20,8 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+  const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
+
 
   useEffect(() => {
     const viewport = scrollAreaRef.current?.querySelector('div[data-radix-scroll-area-viewport]');
@@ -49,7 +51,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
         <div className="flex h-16 items-center justify-between px-6">
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
-              {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+              {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
               <AvatarFallback>GNX</AvatarFallback>
             </Avatar>
             <h1 className="font-semibold text-lg text-foreground">
@@ -73,7 +75,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
             >
               {message.role === 'assistant' && (
                  <Avatar className="h-8 w-8 shrink-0 border">
-                    {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+                    {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
                     <AvatarFallback>GNX</AvatarFallback>
                  </Avatar>
               )}
@@ -82,17 +84,23 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
                   'max-w-md rounded-xl p-3 shadow-sm',
                   message.role === 'user'
                     ? 'bg-primary text-primary-foreground rounded-br-none'
-                    : 'bg-card text-card-foreground rounded-bl-none'
+                    : 'bg-secondary text-secondary-foreground rounded-bl-none'
                 )}
               >
                 <p className="whitespace-pre-wrap text-sm">{message.content}</p>
               </div>
+              {message.role === 'user' && (
+                 <Avatar className="h-8 w-8 shrink-0 border">
+                    {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+                    <AvatarFallback>YOU</AvatarFallback>
+                 </Avatar>
+              )}
             </div>
           ))}
           {isLoading && messages.length > 0 && (
             <div className="flex items-start gap-3">
               <Avatar className="h-8 w-8 shrink-0 border">
-                  {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+                  {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
                   <AvatarFallback>GNX</AvatarFallback>
               </Avatar>
               <div className="flex items-center space-x-2 rounded-xl bg-card p-3 shadow-sm">
@@ -125,7 +133,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
             <Button
               type="submit"
               size="icon"
-              className="rounded-full bg-primary/20 hover:bg-primary/30 text-primary"
+              className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={handleSend}
               disabled={isLoading}
               aria-label="Send message"

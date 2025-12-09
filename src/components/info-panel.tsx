@@ -5,14 +5,14 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Mail, Phone, MessageSquare } from 'lucide-react';
 
 export default function InfoPanel() {
-  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+  const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
 
   return (
-    <aside className="hidden lg:block lg:w-1/3 bg-card">
+    <aside className="hidden lg:block lg:w-1/3 bg-secondary">
       <ScrollArea className="h-full">
         <div className="flex flex-col items-center space-y-6 p-10 text-center">
           <Avatar className="h-32 w-32 border-4 border-white shadow-lg">
-            {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+            {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
             <AvatarFallback>G</AvatarFallback>
           </Avatar>
           <div className="space-y-2">
@@ -22,7 +22,7 @@ export default function InfoPanel() {
             <p className="text-sm text-muted-foreground">
               Your Healthcare AI Assistant
             </p>
-            <Badge variant="outline" className="bg-muted text-muted-foreground border-transparent">Available</Badge>
+            <Badge variant="outline" className="bg-background text-muted-foreground border-transparent">Available</Badge>
           </div>
           <p className="text-sm text-foreground/80 max-w-xs">
             I am here to assist you with your healthcare insurance needs. Feel free to ask me anything about plans, coverage, or finding the right provider.
