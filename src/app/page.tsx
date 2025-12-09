@@ -8,15 +8,53 @@ import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
 
 const questions = [
-  { key: 'name', question: 'To get started, could you please provide your name?' },
-  { key: 'age', question: 'Great! What is your age?' },
-  { key: 'phone', question: 'Thanks. What is your 10-digit phone number?' },
-  { key: 'email', question: 'And your email address?' },
+  { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
+  { key: 'age', question: 'Great! What is your age?', validation: 'age' },
+  { key: 'phone', question: 'Thanks. What is your 10-digit phone number?', validation: 'phone' },
+  { key: 'email', question: 'And your email address?', validation: 'email' },
   { key: 'zip', question: 'What is your zip code?' },
   { key: 'income', question: 'Thank you! What is your approximate annual income?' },
   { key: 'planType', question: 'Would you like an individual plan or a family plan?' },
   { key: 'healthIssues', question: 'Finally, do you have any pre-existing health issues? If so, please specify. If not, just say no.' },
 ];
+
+// Basic profanity filter
+const profanity = ['darn', 'heck', 'crap']; // Add more words as needed
+
+const validateInput = (key: string, value: string): string | null => {
+  const containsProfanity = profanity.some(word => value.toLowerCase().includes(word));
+  if (containsProfanity) {
+    return 'Please refrain from using inappropriate language.';
+  }
+
+  switch (key) {
+    case 'name':
+      if (!/^[a-zA-Z\s'-]+$/.test(value)) {
+        return 'Please enter a valid name using only letters, spaces, hyphens, and apostrophes.';
+      }
+      break;
+    case 'age':
+      const age = parseInt(value, 10);
+      if (isNaN(age) || age < 18 || age > 75) {
+        return 'Please enter a valid age between 18 and 75.';
+      }
+      break;
+    case 'phone':
+      if (!/^\d{10}$/.test(value)) {
+        return 'Please enter a valid 10-digit phone number.';
+      }
+      break;
+    case 'email':
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || !value.includes('.com')) {
+          return 'Please enter a valid email address (e.g., example@domain.com).';
+      }
+      break;
+    default:
+      break;
+  }
+  return null;
+};
+
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([
@@ -63,7 +101,17 @@ export default function Home() {
       return;
     }
 
-    const updatedUserData = { ...userData, [questions[currentQuestionIndex].key]: query };
+    const currentQuestion = questions[currentQuestionIndex];
+    const validationError = currentQuestion.validation
+      ? validateInput(currentQuestion.key, query)
+      : null;
+
+    if (validationError) {
+      addMessage('assistant', validationError);
+      return;
+    }
+
+    const updatedUserData = { ...userData, [currentQuestion.key]: query };
     setUserData(updatedUserData);
 
     const nextQuestionIndex = currentQuestionIndex + 1;
