@@ -26,8 +26,10 @@ export const useVapi = () => {
   const vapi = useMemo(() => new Vapi(VAPI_PUBLIC_KEY), []);
 
   const toggleMute = useCallback(() => {
-    vapi.setMuted(!isMuted);
-  }, [vapi, isMuted]);
+    if (isCallActive) {
+      vapi.setMuted(!isMuted);
+    }
+  }, [vapi, isMuted, isCallActive]);
 
   useEffect(() => {
     const onCallStart = () => {
