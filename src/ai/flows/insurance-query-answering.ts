@@ -1,0 +1,67 @@
+// insurance-query-answering.ts
+'use server';
+
+/**
+ * @fileOverview An AI agent to answer questions about healthcare insurance plans.
+ *
+ * - insuranceQueryAnswering - A function that handles answering questions about insurance plans.
+ * - InsuranceQueryAnsweringInput - The input type for the insuranceQueryAnswering function.
+ * - InsuranceQueryAnsweringOutput - The return type for the insuranceQueryAnswering function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const InsuranceQueryAnsweringInputSchema = z.object({
+  query: z.string().describe('The question about the insurance plan.'),
+  planDetails: z.string().optional().describe('Optional details about the insurance plan.'),
+  coverageOptions: z.string().optional().describe('Optional coverage options for the insurance plan.'),
+  providerInformation: z.string().optional().describe('Optional information about the insurance provider.'),
+});
+export type InsuranceQueryAnsweringInput = z.infer<typeof InsuranceQueryAnsweringInputSchema>;
+
+const InsuranceQueryAnsweringOutputSchema = z.object({
+  answer: z.string().describe('The answer to the insurance plan question.'),
+});
+export type InsuranceQueryAnsweringOutput = z.infer<typeof InsuranceQueryAnsweringOutputSchema>;
+
+export async function insuranceQueryAnswering(input: InsuranceQueryAnsweringInput): Promise<InsuranceQueryAnsweringOutput> {
+  return insuranceQueryAnsweringFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'insuranceQueryAnsweringPrompt',
+  input: {schema: InsuranceQueryAnsweringInputSchema},
+  output: {schema: InsuranceQueryAnsweringOutputSchema},
+  prompt: `You are an AI assistant that answers questions about healthcare insurance plans.
+
+  You will use the provided information to answer the question accurately and helpfully.
+  Incorporate specific details from the provided sources as necessary.
+
+  Question: {{{query}}}
+
+  {{#if planDetails}}
+  Plan Details: {{{planDetails}}}
+  {{/if}}
+
+  {{#if coverageOptions}}
+  Coverage Options: {{{coverageOptions}}}
+  {{/if}}
+
+  {{#if providerInformation}}
+  Provider Information: {{{providerInformation}}}
+  {{/if}}
+  `,
+});
+
+const insuranceQueryAnsweringFlow = ai.defineFlow(
+  {
+    name: 'insuranceQueryAnsweringFlow',
+    inputSchema: InsuranceQueryAnsweringInputSchema,
+    outputSchema: InsuranceQueryAnsweringOutputSchema,
+  },
+  async input => {
+    const {output} = await prompt(input);
+    return output!;
+  }
+);
