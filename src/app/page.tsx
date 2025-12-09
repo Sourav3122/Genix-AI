@@ -177,7 +177,7 @@ export default function Home() {
         {isVoiceMode ? (
           <div
             className="flex flex-1 flex-col items-center justify-center"
-            style={{ backgroundColor: 'hsl(45 29% 81%)' }}
+            style={{ backgroundColor: 'hsl(45 29% 91%)' }}
           >
             <Avatar className="h-48 w-48 border-8 border-white shadow-lg">
               {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
