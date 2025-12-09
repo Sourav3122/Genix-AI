@@ -21,11 +21,13 @@ const MessageSchema = z.object({
 
 const InsuranceQueryAnsweringInputSchema = z.object({
   query: z.string().describe('The question about the insurance plan.'),
-  name: z.string().optional().describe('The user\'s name'),
-  age: z.string().optional().describe('The user\'s age'),
-  phone: z.string().optional().describe('The user\'s phone number'),
-  zip: z.string().optional().describe('The user\'s zip code'),
-  income: z.string().optional().describe('The user\'s income'),
+  name: z.string().optional().describe("The user's name"),
+  age: z.string().optional().describe("The user's age"),
+  phone: z.string().optional().describe("The user's phone number"),
+  zip: z.string().optional().describe("The user's zip code"),
+  income: z.string().optional().describe("The user's income"),
+  planType: z.string().optional().describe("The desired plan type (e.g., 'individual', 'family')"),
+  healthIssues: z.string().optional().describe("Any pre-existing health issues."),
   history: z.array(MessageSchema).optional().describe('The conversation history.'),
 });
 export type InsuranceQueryAnsweringInput = z.infer<typeof InsuranceQueryAnsweringInputSchema>;
@@ -57,6 +59,8 @@ const prompt = ai.definePrompt({
   - Phone: {{phone}}
   - Zip: {{zip}}
   - Income: {{income}}
+  - Plan Type: {{planType}}
+  - Health Issues: {{healthIssues}}
   
   You must call the 'getInsuranceQuotes' tool with the user's age and income to get a list of insurance plans.
   Then, provide a short acknowledgement that you have found some quotes and thank the user by name. Do not summarize the quotes in your answer.

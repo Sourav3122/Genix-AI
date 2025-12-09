@@ -14,6 +14,8 @@ export async function getAIResponse(query: string, userData: UserData, history: 
       phone: userData.phone,
       zip: userData.zip,
       income: userData.income,
+      planType: userData.planType,
+      healthIssues: userData.healthIssues,
       history: simpleHistory,
     });
     return { answer: output.answer, quotes: output.quotes };

@@ -7,7 +7,7 @@ import ChatPanel from '@/components/chat-panel';
 import InfoPanel from '@/components/info-panel';
 import { useToast } from '@/hooks/use-toast';
 
-type ConversationStep = 'greeting' | 'name' | 'age' | 'phone' | 'zip' | 'income' | 'done';
+type ConversationStep = 'greeting' | 'name' | 'age' | 'phone' | 'zip' | 'income' | 'planType' | 'healthIssues' | 'done';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([
@@ -79,7 +79,21 @@ export default function Home() {
         setIsLoading(false);
       }, 500);
     } else if (conversationStep === 'income') {
-      updatedUserData.income = query;
+        updatedUserData.income = query;
+        nextStep = 'planType';
+        setTimeout(() => {
+            addMessage('assistant', 'Thank you. Are you looking for an individual plan or a family plan?');
+            setIsLoading(false);
+        }, 500);
+    } else if (conversationStep === 'planType') {
+        updatedUserData.planType = query;
+        nextStep = 'healthIssues';
+        setTimeout(() => {
+            addMessage('assistant', 'Do you have any pre-existing health issues you\'d like me to consider? (e.g., diabetes, asthma, etc.)');
+            setIsLoading(false);
+        }, 500);
+    } else if (conversationStep === 'healthIssues') {
+      updatedUserData.healthIssues = query;
       nextStep = 'done';
       
       const finalUserData = updatedUserData as UserData;
@@ -96,6 +110,21 @@ export default function Home() {
         addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
       }
       setIsLoading(false);
+    } else if (conversationStep === 'done') {
+        const finalUserData = updatedUserData as UserData;
+        const result = await getAIResponse(query, finalUserData, messages);
+
+        if (result.error) {
+            toast({
+            variant: "destructive",
+            title: "Error",
+            description: result.error,
+            });
+            addMessage('assistant', "Sorry, I couldn't process your request right now. Please try again later.");
+        } else {
+            addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
+        }
+        setIsLoading(false);
     }
 
     setUserData(updatedUserData);
