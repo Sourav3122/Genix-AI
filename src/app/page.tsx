@@ -209,16 +209,16 @@ export default function Home() {
             </Avatar>
             <div className="absolute bottom-10 flex w-full justify-center items-center px-10">
                 <div className="flex-1 flex justify-start">
-                    <Button 
-                      onClick={toggleMute} 
-                      variant={isMuted ? 'destructive' : 'default'}
-                      size="icon" 
+                    <Button
+                      onClick={toggleMute}
+                      variant={isMuted ? "destructive" : "default"}
+                      size="icon"
                       className={cn(
                         "h-14 w-14 rounded-full text-white",
-                        !isMuted && "bg-green-500 hover:bg-green-600"
+                        !isMuted ? "bg-green-500 hover:bg-green-600" : "bg-red-500 hover:bg-red-600"
                       )}
                     >
-                        {isMuted ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
+                      {isMuted ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
                     </Button>
                 </div>
                 <div className="flex-1 flex justify-end">
