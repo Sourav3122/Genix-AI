@@ -50,10 +50,10 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
               {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
-              <AvatarFallback>AVA</AvatarFallback>
+              <AvatarFallback>GNX</AvatarFallback>
             </Avatar>
             <h1 className="font-semibold text-lg text-foreground">
-              Ava
+              Genix
             </h1>
           </div>
           <Button variant="ghost" size="icon">
@@ -74,7 +74,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
               {message.role === 'assistant' && (
                  <Avatar className="h-8 w-8 shrink-0 border">
                     {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
-                    <AvatarFallback>AVA</AvatarFallback>
+                    <AvatarFallback>GNX</AvatarFallback>
                  </Avatar>
               )}
               <div
@@ -93,11 +93,11 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
             <div className="flex items-start gap-3">
               <Avatar className="h-8 w-8 shrink-0 border">
                   {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
-                  <AvatarFallback>AVA</AvatarFallback>
+                  <AvatarFallback>GNX</AvatarFallback>
               </Avatar>
               <div className="flex items-center space-x-2 rounded-xl bg-card p-3 shadow-sm">
                 <LoaderCircle className="h-5 w-5 animate-spin text-primary" />
-                <span className="text-sm text-muted-foreground">Ava is thinking...</span>
+                <span className="text-sm text-muted-foreground">Genix is thinking...</span>
               </div>
             </div>
           )}
