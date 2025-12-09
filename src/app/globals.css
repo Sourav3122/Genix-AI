@@ -19,7 +19,7 @@
     --secondary: 231 48% 96%; /* Same as background */
     --secondary-foreground: 220 15% 25%;
     
-    --muted: 231 40% 95%; /* Light gray for input */
+    --muted: 45 29% 81%; /* Beige from user */
     --muted-foreground: 231 20% 55%;
 
     --accent: 231 48% 90%; /* Hover state - slightly darker lavender */
@@ -58,7 +58,7 @@
     --primary-foreground: 220 15% 25%;
     --secondary: 231 15% 18%;
     --secondary-foreground: 231 15% 85%;
-    --muted: 231 15% 28%;
+    --muted: 45 29% 81%;
     --muted-foreground: 231 15% 70%;
     --accent: 231 15% 32%;
     --accent-foreground: 231 15% 95%;
