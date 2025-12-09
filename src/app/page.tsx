@@ -201,7 +201,7 @@ export default function Home() {
             style={{ backgroundColor: 'hsl(45 30% 92%)' }}
           >
             <Avatar className={cn(
-              "h-48 w-48 border-8 border-white shadow-lg transition-colors duration-300",
+              "h-60 w-60 border-8 border-white shadow-lg transition-colors duration-300",
               isAssistantSpeaking && "border-green-500"
             )}>
               {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
