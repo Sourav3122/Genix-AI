@@ -17,6 +17,7 @@ export type Quote = {
   premium: number;
   deductible: number;
   copay: number;
+  currency: string;
 };
 
 export type Message = {

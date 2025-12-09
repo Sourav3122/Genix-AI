@@ -25,7 +25,7 @@ const InsuranceQueryAnsweringInputSchema = z.object({
   age: z.string().optional().describe("The user's age"),
   phone: z.string().optional().describe("The user's phone number"),
   zip: z.string().optional().describe("The user's zip code"),
-  income: z.string().optional().describe("The user's income"),
+  income: z.string().optional().describe("The user's income, including currency if specified."),
   planType: z.string().optional().describe("The desired plan type (e.g., 'individual', 'family')"),
   healthIssues: z.string().optional().describe("Any pre-existing health issues."),
   history: z.array(MessageSchema).optional().describe('The conversation history.'),
@@ -39,6 +39,7 @@ const InsuranceQueryAnsweringOutputSchema = z.object({
     premium: z.number(),
     deductible: z.number(),
     copay: z.number(),
+    currency: z.string(),
   })).optional().describe('A list of insurance quotes.'),
 });
 export type InsuranceQueryAnsweringOutput = z.infer<typeof InsuranceQueryAnsweringOutputSchema>;
@@ -62,7 +63,8 @@ const prompt = ai.definePrompt({
   - Plan Type: {{planType}}
   - Health Issues: {{healthIssues}}
   
-  You must call the 'getInsuranceQuotes' tool with the user's age and income to get a list of insurance plans.
+  You must first determine the currency from the user's income. If no currency is specified, default to 'USD'.
+  You must then call the 'getInsuranceQuotes' tool with the user's age, income (as a number), and the detected currency to get a list of insurance plans.
   Then, provide a short acknowledgement that you have found some quotes and thank the user by name. Do not summarize the quotes in your answer.
 
   Analyze all the user's details and the conversation history to understand their situation and provide responses that are always in context.

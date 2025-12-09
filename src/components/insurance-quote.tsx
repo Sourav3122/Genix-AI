@@ -18,15 +18,15 @@ export default function InsuranceQuote({ quote }: InsuranceQuoteProps) {
         <div className="grid grid-cols-3 gap-2 text-sm">
           <div>
             <p className="text-muted-foreground">Premium</p>
-            <p className="font-semibold">${quote.premium}/mo</p>
+            <p className="font-semibold">{quote.currency}{quote.premium}/mo</p>
           </div>
           <div>
             <p className="text-muted-foreground">Deductible</p>
-            <p className="font-semibold">${quote.deductible}</p>
+            <p className="font-semibold">{quote.currency}{quote.deductible}</p>
           </div>
           <div>
             <p className="text-muted-foreground">Co-pay</p>
-            <p className="font-semibold">${quote.copay}</p>
+            <p className="font-semibold">{quote.currency}{quote.copay}</p>
           </div>
         </div>
         <Button className="w-full mt-4" size="sm">Select Plan</Button>
