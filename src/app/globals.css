@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 231 48% 90%; /* Light Lavender */
+    --background: 231 48% 96%; /* Very Light Lavender */
     --foreground: 220 15% 25%;
     
     --card: 0 0% 100%; /* White */
@@ -13,24 +13,24 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 15% 25%;
     
-    --primary: 231 40% 65%; /* Darker Lavender for user chat bubble */
+    --primary: 250 40% 60%; /* Distinct Purple for user chat bubble */
     --primary-foreground: 0 0% 100%; 
     
-    --secondary: 231 48% 90%; /* Same as background for info panel */
+    --secondary: 231 48% 96%; /* Same as background */
     --secondary-foreground: 220 15% 25%;
     
     --muted: 231 40% 95%; /* Light gray for input */
     --muted-foreground: 231 20% 55%;
 
-    --accent: 231 48% 85%; /* Hover state */
+    --accent: 231 48% 90%; /* Hover state - slightly darker lavender */
     --accent-foreground: 220 15% 25%;
     
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 231 30% 85%;
+    --border: 231 30% 90%;
     --input: 231 40% 95%; /* Light gray for input */
-    --ring: 231 40% 75%; 
+    --ring: 250 40% 70%; 
 
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -54,8 +54,8 @@
     --card-foreground: 231 15% 85%;
     --popover: 231 15% 22%;
     --popover-foreground: 231 15% 85%;
-    --primary: 231 40% 65%;
-    --primary-foreground: 231 15% 15%;
+    --primary: 250 40% 60%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 231 15% 18%;
     --secondary-foreground: 231 15% 85%;
     --muted: 231 15% 28%;
@@ -66,7 +66,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 231 15% 38%;
     --input: 231 15% 28%;
-    --ring: 231 40% 65%;
+    --ring: 250 40% 70%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
