@@ -200,19 +200,20 @@ export default function Home() {
             className="flex flex-1 flex-col items-center justify-center relative"
             style={{ backgroundColor: 'hsl(45 30% 92%)' }}
           >
-            <Avatar className={cn(
-              "h-72 w-72 border-8 border-white shadow-lg transition-colors duration-300",
-              isAssistantSpeaking && "border-green-500"
-            )}>
-              {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
-              <AvatarFallback>G</AvatarFallback>
-            </Avatar>
-            <div className="absolute bottom-10 flex w-full justify-center items-center px-10">
-                <div className="flex-1 flex justify-end">
-                    <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
-                        <PhoneOff className="h-7 w-7" />
-                    </Button>
-                </div>
+            <div className="flex w-full justify-center items-center">
+              <div className="flex-1" />
+              <Avatar className={cn(
+                "h-72 w-72 border-8 border-white shadow-lg transition-colors duration-300",
+                isAssistantSpeaking && "border-green-500"
+              )}>
+                {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
+                <AvatarFallback>G</AvatarFallback>
+              </Avatar>
+              <div className="flex-1 flex justify-end pr-10">
+                  <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
+                      <PhoneOff className="h-7 w-7" />
+                  </Button>
+              </div>
             </div>
           </div>
         ) : (
