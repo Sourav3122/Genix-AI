@@ -10,7 +10,7 @@ export default function InfoPanel() {
   return (
     <aside className="hidden lg:block lg:w-1/3 bg-[#E9E9F5]">
       <ScrollArea className="h-full">
-        <div className="flex flex-col items-center space-y-6 p-10 text-center">
+        <div className="flex flex-col items-center space-y-6 p-6 text-center">
           <Avatar className="h-32 w-32 border-4 border-white shadow-lg">
             {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
             <AvatarFallback>G</AvatarFallback>
@@ -24,11 +24,11 @@ export default function InfoPanel() {
             </p>
             <Badge variant="outline" className="bg-background text-muted-foreground border-transparent">Available</Badge>
           </div>
-          <p className="text-sm text-foreground/80 max-w-xs">
+          <p className="text-sm text-foreground/80 max-w-xs px-4">
             I am here to assist you with your healthcare insurance needs. Feel free to ask me anything about plans, coverage, or finding the right provider.
           </p>
 
-          <div className="w-full space-y-3 pt-4 text-left">
+          <div className="w-full space-y-3 pt-4 text-left px-4">
             <div className="flex items-center gap-3 text-sm text-foreground/80">
               <Mail className="h-4 w-4 text-muted-foreground" />
               <span>genix@aigenixsolutions.com</span>
