@@ -211,7 +211,7 @@ export default function Home() {
               <div className="flex items-center gap-4">
                   <Button onClick={toggleMute} variant={isMuted ? "outline" : "default"} size="icon" className={cn(
                       "h-14 w-14 rounded-full transition-colors duration-300",
-                      !isMuted && "bg-green-500 hover:bg-green-600"
+                      isMuted ? "bg-white" : "bg-green-500 hover:bg-green-600"
                   )}>
                       {isMuted ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7 text-white" />}
                   </Button>
