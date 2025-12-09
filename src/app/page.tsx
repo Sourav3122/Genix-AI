@@ -11,7 +11,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PhoneOff, Mic, MicOff, LoaderCircle } from 'lucide-react';
+import { PhoneOff, LoaderCircle } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 
 
@@ -104,8 +104,7 @@ export default function Home() {
   const [quotesGenerated, setQuotesGenerated] = useState(false);
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
-  const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
-  const [isEnteringVoiceMode, setIsEnteringVoiceMode] = useState(false);
+  const { isCallActive, start, stop, isAssistantSpeaking, isConnecting } = useVapi();
 
   useEffect(() => {
     setMessages([{
@@ -116,15 +115,6 @@ export default function Home() {
     }]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language, t]);
-
-
-  useEffect(() => {
-    if (isCallActive) {
-      setIsEnteringVoiceMode(true);
-    } else {
-      setIsEnteringVoiceMode(false);
-    }
-  }, [isCallActive]);
 
   const addMessage = (role: 'user' | 'assistant', content: string, quotes?: Quote[]) => {
     const newMessage: Message = {
@@ -200,10 +190,8 @@ export default function Home() {
   const handleVoiceModeToggle = () => {
     if (isCallActive) {
       stop();
-      setIsEnteringVoiceMode(false);
     } else {
       start();
-      setIsEnteringVoiceMode(true);
     }
   }
 
@@ -212,7 +200,7 @@ export default function Home() {
   return (
     <div className="flex h-screen w-full flex-col bg-background">
       <div className="flex-1 flex flex-col items-center justify-center p-2 sm:p-4 gap-4 min-h-0">
-        <main className="flex overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10" style={{ width: '1024px', height: '768px' }}>
+        <main className="flex overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10 w-full max-w-4xl h-full">
           {showVoiceMode ? (
             <div
               className="flex flex-1 flex-col items-center justify-center relative p-4"
@@ -241,7 +229,7 @@ export default function Home() {
                 isLoading={isLoading}
                 onSendMessage={handleSendMessage}
                 onVoiceModeClick={handleVoiceModeToggle}
-                isConnecting={isEnteringVoiceMode && !isCallActive}
+                isConnecting={isConnecting}
                 isVoiceMode={isCallActive}
               />
               <InfoPanel />
