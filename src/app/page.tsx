@@ -13,6 +13,7 @@ import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PhoneOff, Mic, MicOff } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -209,12 +210,16 @@ export default function Home() {
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
               <div className="flex items-center gap-4">
-                  <Button onClick={toggleMute} variant={isMuted ? "outline" : "default"} size="icon" className={cn(
-                      "h-14 w-14 rounded-full transition-colors duration-300",
-                      isMuted ? "bg-white" : "bg-green-500 hover:bg-green-600"
-                  )}>
-                      {isMuted ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7 text-white" />}
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <MicOff className={cn("h-6 w-6", isMuted ? "text-destructive" : "text-muted-foreground")} />
+                    <Switch
+                      checked={!isMuted}
+                      onCheckedChange={toggleMute}
+                      className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-background"
+                      aria-label="Toggle Mute"
+                    />
+                    <Mic className={cn("h-6 w-6", !isMuted ? "text-green-500" : "text-muted-foreground")} />
+                  </div>
                   <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
                       <PhoneOff className="h-7 w-7" />
                   </Button>
