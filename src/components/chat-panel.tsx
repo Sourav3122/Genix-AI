@@ -2,13 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 import type { Message } from '@/lib/types';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { BotIcon } from '@/components/icons';
-import { SendHorizonal, LoaderCircle } from 'lucide-react';
+import { SendHorizonal, LoaderCircle, Mic, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface ChatPanelProps {
   messages: Message[];
@@ -19,6 +19,7 @@ interface ChatPanelProps {
 export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPanelProps) {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
   useEffect(() => {
     const viewport = scrollAreaRef.current?.querySelector('div[data-radix-scroll-area-viewport]');
@@ -43,7 +44,23 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
   };
 
   return (
-    <div className="flex flex-1 flex-col lg:w-2/3 lg:border-r">
+    <div className="flex flex-1 flex-col lg:w-2/3">
+       <header className="border-b bg-card">
+        <div className="flex h-16 items-center justify-between px-6">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8">
+              {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+              <AvatarFallback>GA</AvatarFallback>
+            </Avatar>
+            <h1 className="font-semibold text-lg text-foreground">
+              Genix AI
+            </h1>
+          </div>
+          <Button variant="ghost" size="icon">
+            <Globe className="h-5 w-5 text-muted-foreground" />
+          </Button>
+        </div>
+      </header>
       <ScrollArea className="flex-1" ref={scrollAreaRef}>
         <div className="space-y-6 p-4 sm:p-6">
           {messages.map((message) => (
@@ -51,22 +68,21 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
               key={message.id}
               className={cn(
                 'flex items-start gap-3 animate-in fade-in-0 slide-in-from-bottom-4 duration-500',
-                message.role === 'user' ? 'flex-row-reverse' : ''
+                message.role === 'user' ? 'justify-end' : 'justify-start'
               )}
             >
               {message.role === 'assistant' && (
-                <Avatar className="h-8 w-8 shrink-0 border">
-                  <AvatarFallback className="bg-primary/20">
-                    <BotIcon className="h-5 w-5 text-primary" />
-                  </AvatarFallback>
-                </Avatar>
+                 <Avatar className="h-8 w-8 shrink-0 border">
+                    {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+                    <AvatarFallback>GA</AvatarFallback>
+                 </Avatar>
               )}
               <div
                 className={cn(
-                  'max-w-xl rounded-xl p-3 shadow-sm',
+                  'max-w-md rounded-xl p-3 shadow-sm',
                   message.role === 'user'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-card'
+                    ? 'bg-primary text-primary-foreground rounded-br-none'
+                    : 'bg-secondary text-secondary-foreground rounded-bl-none'
                 )}
               >
                 <p className="whitespace-pre-wrap text-sm">{message.content}</p>
@@ -76,37 +92,47 @@ export default function ChatPanel({ messages, isLoading, onSendMessage }: ChatPa
           {isLoading && messages.length > 0 && (
             <div className="flex items-start gap-3">
               <Avatar className="h-8 w-8 shrink-0 border">
-                  <AvatarFallback className="bg-primary/20">
-                    <BotIcon className="h-5 w-5 text-primary" />
-                  </AvatarFallback>
+                  {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+                  <AvatarFallback>GA</AvatarFallback>
               </Avatar>
               <div className="flex items-center space-x-2 rounded-xl bg-card p-3 shadow-sm">
                 <LoaderCircle className="h-5 w-5 animate-spin text-primary" />
-                <span className="text-sm text-muted-foreground">Thinking...</span>
+                <span className="text-sm text-muted-foreground">Genix is thinking...</span>
               </div>
             </div>
           )}
         </div>
       </ScrollArea>
-      <div className="border-t bg-card/50 p-4">
+      <div className="border-t bg-card p-4">
         <div className="relative">
           <Textarea
             ref={inputRef}
-            placeholder="Ask about coverage, deductibles, or providers..."
-            className="min-h-[48px] resize-none rounded-2xl pr-16"
+            placeholder="Tell me about your insurance needs..."
+            className="min-h-[48px] resize-none rounded-2xl pr-24 bg-input"
             onKeyDown={handleKeyDown}
             disabled={isLoading}
           />
-          <Button
-            type="submit"
-            size="icon"
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full"
-            onClick={handleSend}
-            disabled={isLoading}
-            aria-label="Send message"
-          >
-            <SendHorizonal className="h-5 w-5" />
-          </Button>
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
+            <Button
+              type="button"
+              size="icon"
+              variant="ghost"
+              disabled={isLoading}
+              aria-label="Use microphone"
+            >
+              <Mic className="h-5 w-5" />
+            </Button>
+            <Button
+              type="submit"
+              size="icon"
+              className="rounded-full bg-primary/20 hover:bg-primary/30 text-primary"
+              onClick={handleSend}
+              disabled={isLoading}
+              aria-label="Send message"
+            >
+              <SendHorizonal className="h-5 w-5" />
+            </Button>
+          </div>
         </div>
       </div>
     </div>

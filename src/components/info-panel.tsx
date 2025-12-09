@@ -1,38 +1,47 @@
-import type { InsurancePlan } from '@/lib/types';
-import { PlanCard } from './plan-card';
-import { ContactCard } from './contact-card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from './ui/scroll-area';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Mail, Phone, MessageSquare } from 'lucide-react';
 
-interface InfoPanelProps {
-  plans: InsurancePlan[];
-  selectedPlan: InsurancePlan;
-  onSelectPlan: (plan: InsurancePlan) => void;
-}
+export default function InfoPanel() {
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
-export default function InfoPanel({ plans, selectedPlan, onSelectPlan }: InfoPanelProps) {
   return (
-    <aside className="hidden lg:block lg:w-1/3 bg-secondary/30">
+    <aside className="hidden lg:block lg:w-1/3 bg-secondary/30 border-l">
       <ScrollArea className="h-full">
-        <div className="space-y-6 p-6">
-          <div>
-            <h2 className="font-headline text-lg font-semibold text-foreground">
-              Your Insurance Plan
+        <div className="flex flex-col items-center space-y-6 p-10 text-center">
+          <Avatar className="h-32 w-32 border-4 border-white shadow-lg">
+            {userAvatar && <AvatarImage src={userAvatar.imageUrl} data-ai-hint={userAvatar.imageHint} />}
+            <AvatarFallback>G</AvatarFallback>
+          </Avatar>
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold text-foreground">
+              Genix
             </h2>
             <p className="text-sm text-muted-foreground">
-              Select a plan to see details and ask questions.
+              Your Healthcare AI Assistant
             </p>
+            <Badge variant="outline" className="bg-muted text-muted-foreground border-transparent">Available</Badge>
           </div>
-          <div className="space-y-4">
-            {plans.map((plan) => (
-              <PlanCard
-                key={plan.id}
-                plan={plan}
-                isSelected={selectedPlan.id === plan.id}
-                onSelect={() => onSelectPlan(plan)}
-              />
-            ))}
+          <p className="text-sm text-foreground/80 max-w-xs">
+            I am here to assist you with your healthcare insurance needs. Feel free to ask me anything about plans, coverage, or finding the right provider.
+          </p>
+
+          <div className="w-full space-y-3 pt-4 text-left">
+            <div className="flex items-center gap-3 text-sm text-foreground/80">
+              <Mail className="h-4 w-4 text-muted-foreground" />
+              <span>genix@aigenixsolutions.com</span>
+            </div>
+            <div className="flex items-center gap-3 text-sm text-foreground/80">
+              <Phone className="h-4 w-4 text-muted-foreground" />
+              <span>(555) 123-4567</span>
+            </div>
+            <div className="flex items-center gap-3 text-sm text-foreground/80">
+              <MessageSquare className="h-4 w-4 text-muted-foreground" />
+              <span>Online Chat</span>
+            </div>
           </div>
-          <ContactCard />
         </div>
       </ScrollArea>
     </aside>

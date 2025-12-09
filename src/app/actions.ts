@@ -39,9 +39,9 @@ export async function getAIResponse(query: string, plan: InsurancePlan | null) {
 
     const output = await insuranceQueryAnswering({
       query,
-      planDetails,
-      coverageOptions,
-      providerInformation: plan ? `Provider is ${plan.provider}.` : 'No specific provider selected.',
+      planDetails: planDetails || undefined,
+      coverageOptions: coverageOptions || undefined,
+      providerInformation: plan ? `Provider is ${plan.provider}.` : undefined,
     });
     return { answer: output.answer };
   } catch (error) {
