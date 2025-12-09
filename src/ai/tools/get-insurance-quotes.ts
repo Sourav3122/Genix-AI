@@ -49,27 +49,27 @@ export const getInsuranceQuotes = ai.defineTool(
     const mockQuotes = [
       {
         planName: 'Bronze Plan',
-        premium: 250 + (input.age * 3) - (incomeInUSD / 1000),
-        deductible: 5000,
-        copay: 50,
+        premium: 50 + (input.age * 1.5) + (incomeInUSD * 0.005),
+        deductible: incomeInUSD * 0.4,
+        copay: 80,
       },
       {
         planName: 'Silver Plan',
-        premium: 350 + (input.age * 3.5) - (incomeInUSD / 1200),
-        deductible: 3000,
-        copay: 35,
+        premium: 100 + (input.age * 2) + (incomeInUSD * 0.01),
+        deductible: incomeInUSD * 0.2,
+        copay: 50,
       },
       {
         planName: 'Gold Plan',
-        premium: 450 + (input.age * 4) - (incomeInUSD / 1500),
-        deductible: 1500,
-        copay: 20,
+        premium: 150 + (input.age * 2.5) + (incomeInUSD * 0.02),
+        deductible: incomeInUSD * 0.1,
+        copay: 30,
       },
     ];
 
     // clean up premiums to be positive and have 2 decimal places, and convert to target currency
     mockQuotes.forEach(q => {
-        q.premium = Math.max(100 * conversionRate, Math.round(q.premium * conversionRate * 100) / 100);
+        q.premium = Math.max(10, Math.round(q.premium * conversionRate * 100) / 100);
         q.deductible = Math.round(q.deductible * conversionRate);
         q.copay = Math.round(q.copay * conversionRate);
     });

@@ -64,7 +64,7 @@ const prompt = ai.definePrompt({
   - Health Issues: {{healthIssues}}
   
   You must first determine the currency from the user's income. If no currency is specified, default to 'USD'.
-  You must then call the 'getInsuranceQuotes' tool with the user's age, income (as a number), and the detected currency to get a list of insurance plans.
+  You must then call the 'getInsuranceQuotes' tool with the user's age (as a number), income (as a number), and the detected currency to get a list of insurance plans.
   Then, provide a short acknowledgement that you have found some quotes and thank the user by name. Do not summarize the quotes in your answer.
 
   Analyze all the user's details and the conversation history to understand their situation and provide responses that are always in context.
