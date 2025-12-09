@@ -1,9 +1,9 @@
 'use server';
 
 import { insuranceQueryAnswering } from '@/ai/flows/insurance-query-answering';
-import type { InsurancePlan } from '@/lib/types';
+import type { InsurancePlan, Message } from '@/lib/types';
 
-export async function getAIResponse(query: string, plan: InsurancePlan | null) {
+export async function getAIResponse(query: string, plan: InsurancePlan | null, history: Message[]) {
   try {
     let planDetails = '';
     if (plan) {
@@ -26,11 +26,14 @@ export async function getAIResponse(query: string, plan: InsurancePlan | null) {
       `;
     }
 
+    const simpleHistory = history.map(h => ({role: h.role, content: h.content}));
+
     const output = await insuranceQueryAnswering({
       query,
       planDetails: planDetails || undefined,
       coverageOptions: coverageOptions || undefined,
       providerInformation: plan ? `Provider is ${plan.provider}.` : undefined,
+      history: simpleHistory,
     });
     return { answer: output.answer };
   } catch (error) {

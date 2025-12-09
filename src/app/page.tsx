@@ -28,10 +28,12 @@ export default function Home() {
       content: query,
       timestamp: new Date(),
     };
-    setMessages((prev) => [...prev, userMessage]);
+    
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setIsLoading(true);
 
-    const result = await getAIResponse(query, null);
+    const result = await getAIResponse(query, null, newMessages);
 
     if (result.error) {
        toast({

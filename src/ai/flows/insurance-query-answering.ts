@@ -12,11 +12,17 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+const MessageSchema = z.object({
+  role: z.enum(['user', 'assistant']),
+  content: z.string(),
+});
+
 const InsuranceQueryAnsweringInputSchema = z.object({
   query: z.string().describe('The question about the insurance plan.'),
   planDetails: z.string().optional().describe('Optional details about the insurance plan.'),
   coverageOptions: z.string().optional().describe('Optional coverage options for the insurance plan.'),
   providerInformation: z.string().optional().describe('Optional information about the insurance provider.'),
+  history: z.array(MessageSchema).optional().describe('The conversation history.'),
 });
 export type InsuranceQueryAnsweringInput = z.infer<typeof InsuranceQueryAnsweringInputSchema>;
 
@@ -42,8 +48,16 @@ const prompt = ai.definePrompt({
 
   You will use the provided information to answer the question accurately and helpfully.
   Incorporate specific details from the provided sources as necessary.
+  Analyze the conversation history to understand the user's situation and provide contextual responses.
 
-  Question: {{{query}}}
+  {{#if history}}
+  Conversation History:
+  {{#each history}}
+  {{this.role}}: {{{this.content}}}
+  {{/each}}
+  {{/if}}
+
+  Current Question: {{{query}}}
 
   {{#if planDetails}}
   Plan Details: {{{planDetails}}}
