@@ -12,7 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PhoneOff, Mic } from 'lucide-react';
+import { PhoneOff, Mic, MicOff } from 'lucide-react';
 
 const questions = [
   { key: 'name', question: 'To get started, could you please provide your name?', validation: 'name' },
@@ -100,6 +100,7 @@ export default function Home() {
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
   const { isCallActive, start, stop, isAssistantSpeaking } = useVapi();
   const [isEnteringVoiceMode, setIsEnteringVoiceMode] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
     if (isCallActive) {
@@ -190,6 +191,10 @@ export default function Home() {
     }
   }
 
+  const handleMuteToggle = () => {
+    setIsMuted(!isMuted);
+  };
+
   const showVoiceMode = isEnteringVoiceMode || isCallActive;
 
   return (
@@ -209,8 +214,8 @@ export default function Home() {
                 <AvatarFallback>G</AvatarFallback>
               </Avatar>
               <div className="flex items-center gap-4">
-                  <Button variant="outline" size="icon" className="h-14 w-14 rounded-full bg-white">
-                      <Mic className="h-7 w-7" />
+                  <Button onClick={handleMuteToggle} variant="outline" size="icon" className="h-14 w-14 rounded-full bg-white">
+                    {isMuted ? <MicOff className="h-7 w-7 text-red-500" /> : <Mic className="h-7 w-7" />}
                   </Button>
                   <Button onClick={stop} variant="destructive" size="icon" className="h-14 w-14 rounded-full">
                       <PhoneOff className="h-7 w-7" />
