@@ -200,10 +200,8 @@ export default function Home() {
 
   return (
     <div className="flex h-screen w-full flex-col bg-background">
-      <div className="flex-1 flex flex-col items-center justify-center p-2 sm:p-4 gap-4 min-h-0">
-        <main
-          className="flex h-full w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10"
-        >
+      <div className="flex flex-1 flex-col items-center justify-center p-2 sm:p-4 gap-4 min-h-0">
+        <main className="flex h-full w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-4 border-white bg-card shadow-2xl shadow-black/10">
           {showVoiceMode ? (
             <div
               className="flex flex-1 flex-col items-center justify-center relative p-4"

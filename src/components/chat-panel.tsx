@@ -71,7 +71,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
   };
 
   return (
-    <div className="flex flex-1 flex-col lg:w-2/3 min-w-0">
+    <div className="flex flex-1 flex-col lg:w-2/3 min-h-0">
        <header className="bg-card shrink-0">
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
@@ -105,7 +105,7 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
           </DropdownMenu>
         </div>
       </header>
-      <ScrollArea className="flex-1" ref={scrollAreaRef}>
+      <ScrollArea className="flex-1 min-h-0" ref={scrollAreaRef}>
         <div className="space-y-6 p-4 sm:p-6">
           {messages.map((message) => (
             <div
