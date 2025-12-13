@@ -9,8 +9,8 @@
     {
       "id": "assistant-avatar",
       "description": "AI assistant avatar",
-      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmZW1hbGUlMjBpbnN1cmFuY2UlMjBhZ2VudHxlbnwwfHx8fDE3MjE4NzI4NjB8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "insurance agent"
+      "imageUrl": "https://images.unsplash.com/photo-1593259607425-c6261543b0a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyb2JvdCUyMGF2YXRhcnxlbnwwfHx8fDE3MjI5NzY0ODR8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "robot avatar"
     }
   ]
 }
