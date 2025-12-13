@@ -17,6 +17,9 @@ export const useVapi = () => {
 
   useEffect(() => {
     if (!vapi) return;
+    
+    // Disable the unload handler to prevent the deprecation warning.
+    vapi.sendOnAppUnload = false;
 
     const onCallStart = () => {
       setIsCallActive(true);
