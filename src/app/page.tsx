@@ -106,6 +106,8 @@ export default function Home() {
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
   const { isCallActive, start, stop, isAssistantSpeaking, isConnecting } = useVapi();
 
+  const isVideoLogo = assistantAvatar?.imageUrl.endsWith('.mp4');
+
   useEffect(() => {
     setMessages([{
         id: 'init',
@@ -212,7 +214,18 @@ export default function Home() {
                   "h-48 w-48 sm:h-64 sm:w-64 lg:h-72 lg:w-72 border-8 border-white shadow-lg transition-colors duration-300",
                   isAssistantSpeaking && "border-green-500"
                 )}>
-                  {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
+                  {isVideoLogo && assistantAvatar ? (
+                    <video
+                      src={assistantAvatar.imageUrl}
+                      className="aspect-square h-full w-full object-cover"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                    />
+                  ) : assistantAvatar && (
+                    <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />
+                  )}
                   <AvatarFallback>G</AvatarFallback>
                 </Avatar>
                 <div className="flex items-center gap-4">

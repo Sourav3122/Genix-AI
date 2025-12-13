@@ -34,6 +34,8 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
   const { t, setLanguage } = useLanguage();
 
+  const isVideoLogo = assistantAvatar?.imageUrl.endsWith('.mp4');
+
   const languages = [
     { code: 'en', name: 'English' },
     { code: 'es', name: 'Español' },
@@ -76,7 +78,18 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
-              {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
+              {isVideoLogo && assistantAvatar ? (
+                  <video
+                    src={assistantAvatar.imageUrl}
+                    className="aspect-square h-full w-full object-cover"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                  />
+              ) : assistantAvatar && (
+                <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />
+              )}
               <AvatarFallback>GNX</AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2">
@@ -117,7 +130,18 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
             >
               {message.role === 'assistant' && (
                  <Avatar className="h-8 w-8 shrink-0 border">
-                    {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
+                    {isVideoLogo && assistantAvatar ? (
+                      <video
+                        src={assistantAvatar.imageUrl}
+                        className="aspect-square h-full w-full object-cover"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                    ) : assistantAvatar && (
+                      <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />
+                    )}
                     <AvatarFallback>GNX</AvatarFallback>
                  </Avatar>
               )}

@@ -8,13 +8,25 @@ import { useLanguage } from '@/context/language-context';
 export default function InfoPanel() {
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
   const { t } = useLanguage();
+  const isVideoLogo = assistantAvatar?.imageUrl.endsWith('.mp4');
 
   return (
     <aside className="hidden lg:flex lg:w-1/3 bg-muted flex-col rounded-tl-2xl rounded-bl-2xl">
       <ScrollArea className="h-full">
         <div className="flex flex-col items-center space-y-6 p-6 text-center">
           <Avatar className="h-24 w-24 sm:h-32 sm:w-32 border-4 border-white shadow-lg">
-            {assistantAvatar && <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />}
+            {isVideoLogo && assistantAvatar ? (
+              <video
+                src={assistantAvatar.imageUrl}
+                className="aspect-square h-full w-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            ) : assistantAvatar && (
+              <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />
+            )}
             <AvatarFallback>G</AvatarFallback>
           </Avatar>
           <div className="space-y-2">
