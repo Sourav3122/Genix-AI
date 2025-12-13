@@ -2,14 +2,14 @@
 import Vapi from '@vapi-ai/web';
 import { useState, useEffect, useMemo } from 'react';
 
-const VAPI_ASSISTANT_ID = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID;
 const VAPI_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY;
+const VAPI_ASSISTANT_ID = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID;
 
 export const useVapi = () => {
   const [isCallActive, setIsCallActive] = useState(false);
   const [isAssistantSpeaking, setIsAssistantSpeaking] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
-  
+
   const vapi = useMemo(() => {
     if (!VAPI_PUBLIC_KEY) return null;
     return new Vapi(VAPI_PUBLIC_KEY);
@@ -42,7 +42,6 @@ export const useVapi = () => {
     vapi.on('error', onError);
 
     return () => {
-      vapi.stop();
       vapi.off('call-start', onCallStart);
       vapi.off('call-end', onCallEnd);
       vapi.off('speech-start', onSpeechStart);
@@ -73,13 +72,12 @@ export const useVapi = () => {
   };
   
   if (!VAPI_ASSISTANT_ID || !VAPI_PUBLIC_KEY) {
-    console.error('Vapi environment variables not set');
     return {
       isCallActive: false,
       isAssistantSpeaking: false,
       isConnecting: false,
-      start: () => console.error('Vapi not configured.'),
-      stop: () => console.error('Vapi not configured.'),
+      start: () => console.error('Vapi environment variables not set or configured properly.'),
+      stop: () => console.error('Vapi environment variables not set or configured properly.'),
     };
   }
 
