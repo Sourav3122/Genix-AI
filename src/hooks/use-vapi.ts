@@ -42,6 +42,7 @@ export const useVapi = () => {
     vapi.on('error', onError);
 
     return () => {
+      vapi.stop();
       vapi.off('call-start', onCallStart);
       vapi.off('call-end', onCallEnd);
       vapi.off('speech-start', onSpeechStart);
