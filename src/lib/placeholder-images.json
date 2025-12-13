@@ -9,7 +9,7 @@
     {
       "id": "assistant-avatar",
       "description": "AI assistant avatar",
-      "imageUrl": "https://images.unsplash.com/photo-1620712943543-285f7266c8da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb2JvdCUyMGF2YXRhcnxlbnwwfHx8fDE3MjI5NzY0ODR8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1691442755225-a103e53c1533?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyb2JvdCUyMGF2YXRhcnxlbnwwfHx8fDE3MjI5NzY0ODR8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "robot head"
     }
   ]
