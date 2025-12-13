@@ -222,6 +222,8 @@ export default function Home() {
                       loop
                       muted
                       playsInline
+                      // @ts-ignore
+                      webkit-playsinline="true"
                     />
                   ) : assistantAvatar && (
                     <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />

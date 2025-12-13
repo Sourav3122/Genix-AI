@@ -86,6 +86,8 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
                     loop
                     muted
                     playsInline
+                    // @ts-ignore
+                    webkit-playsinline="true"
                   />
               ) : assistantAvatar && (
                 <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />
@@ -138,6 +140,8 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onVoiceM
                         loop
                         muted
                         playsInline
+                        // @ts-ignore
+                        webkit-playsinline="true"
                       />
                     ) : assistantAvatar && (
                       <AvatarImage src={assistantAvatar.imageUrl} data-ai-hint={assistantAvatar.imageHint} />
