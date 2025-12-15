@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getAIResponse } from '@/app/actions';
 import type { Message, Quote, UserData } from '@/lib/types';
 import ChatPanel from '@/components/chat-panel';
@@ -11,8 +11,17 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useVapi } from '@/hooks/use-vapi';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PhoneOff, LoaderCircle } from 'lucide-react';
+import { PhoneOff, X } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { ScrollArea } from '@/components/ui/scroll-area';
+import InsuranceQuote from '@/components/insurance-quote';
 
 
 export default function Home() {
@@ -61,7 +70,7 @@ export default function Home() {
         }
         break;
       case 'email':
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || !value.includes('.com')) {
+        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/.test(value)) {
             return t('validation.email');
         }
         break;
@@ -102,9 +111,21 @@ export default function Home() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userData, setUserData] = useState<Partial<UserData>>({});
   const [quotesGenerated, setQuotesGenerated] = useState(false);
+  const [quotes, setQuotes] = useState<Quote[]>([]);
+  const [showQuotesPopup, setShowQuotesPopup] = useState(false);
+
   const { toast } = useToast();
   const assistantAvatar = PlaceHolderImages.find(img => img.id === 'assistant-avatar');
-  const { isCallActive, start, stop, isAssistantSpeaking, isConnecting } = useVapi();
+
+  const handleFunctionCall = useCallback((name: string, args: any) => {
+    if (name === 'showQuotes' && args.quotes) {
+      setQuotes(args.quotes);
+      setShowQuotesPopup(true);
+    }
+  }, []);
+
+  const { isCallActive, start, stop, isAssistantSpeaking, isConnecting } = useVapi(handleFunctionCall);
+
 
   const isVideoLogo = assistantAvatar?.imageUrl.endsWith('.mp4');
 
@@ -183,6 +204,9 @@ export default function Home() {
           addMessage('assistant', t('error.generic'));
       } else {
           addMessage('assistant', result.answer, result.quotes as Quote[] | undefined);
+          if (result.quotes) {
+            setQuotes(result.quotes as Quote[]);
+          }
           addMessage('assistant', t('sendQuotesPrompt', { email: updatedUserData.email }));
           setQuotesGenerated(true);
       }
@@ -194,7 +218,7 @@ export default function Home() {
     if (isCallActive) {
       stop();
     } else {
-      start();
+      start({userData});
     }
   }
 
@@ -237,6 +261,26 @@ export default function Home() {
                     </Button>
                 </div>
               </div>
+              <Dialog open={showQuotesPopup} onOpenChange={setShowQuotesPopup}>
+                <DialogContent className="sm:max-w-[425px] md:max-w-lg">
+                  <DialogHeader>
+                    <DialogTitle>Generated Insurance Quotes</DialogTitle>
+                  </DialogHeader>
+                  <ScrollArea className="max-h-[60vh] pr-4">
+                    <div className="space-y-2 py-4">
+                      {quotes.map((quote, index) => (
+                        <InsuranceQuote key={index} quote={quote} />
+                      ))}
+                    </div>
+                  </ScrollArea>
+                  <DialogFooter>
+                    <Button variant="outline" onClick={() => setShowQuotesPopup(false)}>
+                      <X className="mr-2 h-4 w-4" />
+                      Close
+                    </Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </div>
           ) : (
             <div className="flex flex-1 flex-col lg:flex-row min-h-0">
